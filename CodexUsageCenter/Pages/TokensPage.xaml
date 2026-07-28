@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="CodexUsageCenter.Pages.TokensPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:CodexUsageCenter.ViewModels"
+    Background="Transparent"
+    NavigationCacheMode="Required"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="TokensInputSeriesBrush" Color="#FF64B9FF" />
+                    <SolidColorBrush x:Key="TokensCachedSeriesBrush" Color="#FF45E1C0" />
+                    <SolidColorBrush x:Key="TokensOutputSeriesBrush" Color="#FFAF8AFF" />
+                    <SolidColorBrush x:Key="TokensReasoningSeriesBrush" Color="#FFFFB66D" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="TokensInputSeriesBrush" Color="#FF69BDFF" />
+                    <SolidColorBrush x:Key="TokensCachedSeriesBrush" Color="#FF4BE6B3" />
+                    <SolidColorBrush x:Key="TokensOutputSeriesBrush" Color="#FFB48CFF" />
+                    <SolidColorBrush x:Key="TokensReasoningSeriesBrush" Color="#FFFFBC78" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="TokensInputSeriesBrush" Color="#FF0878C9" />
+                    <SolidColorBrush x:Key="TokensCachedSeriesBrush" Color="#FF007D65" />
+                    <SolidColorBrush x:Key="TokensOutputSeriesBrush" Color="#FF7046C8" />
+                    <SolidColorBrush x:Key="TokensReasoningSeriesBrush" Color="#FFB85A00" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush
+                        x:Key="TokensInputSeriesBrush"
+                        Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush
+                        x:Key="TokensCachedSeriesBrush"
+                        Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush
+                        x:Key="TokensOutputSeriesBrush"
+                        Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush
+                        x:Key="TokensReasoningSeriesBrush"
+                        Color="{ThemeResource SystemColorGrayTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <Style
+                x:Key="TokenMetricCardStyle"
+                BasedOn="{StaticResource GlassCardStyle}"
+                TargetType="Border">
+                <Setter Property="MinHeight" Value="138" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+
+            <Style x:Key="FilterLabelStyle" TargetType="TextBlock">
+                <Setter Property="Margin" Value="2,0,0,6" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{ThemeResource MutedForegroundBrush}" />
+            </Style>
+
+            <Style x:Key="SeriesLegendTextStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{ThemeResource MutedForegroundBrush}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid Background="Transparent">
+        <ScrollViewer
+            HorizontalScrollBarVisibility="Disabled"
+            HorizontalScrollMode="Disabled"
+            VerticalScrollBarVisibility="Auto"
+            VerticalScrollMode="Auto">
+            <Grid
+                x:Name="LayoutRoot"
+                MaxWidth="1440"
+                Margin="{ThemeResource CompactPagePadding}"
+                HorizontalAlignment="Stretch"
+                RowSpacing="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="WidthStates">
+                        <VisualState x:Name="Narrow" />
+
+                        <VisualState x:Name="Medium">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="700" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter
+                                    Target="LayoutRoot.Margin"
+                                    Value="{ThemeResource PagePadding}" />
+                                <Setter Target="HeaderCommands.(Grid.Row)" Value="0" />
+                                <Setter Target="HeaderCommands.(Grid.Column)" Value="1" />
+                                <Setter Target="FilterColumn1.Width" Value="*" />
+                                <Setter Target="FilterModelGroup.(Grid.Row)" Value="0" />
+                                <Setter Target="FilterModelGroup.(Grid.Column)" Value="1" />
+                                <Setter Target="FilterStartGroup.(Grid.Row)" Value="1" />
+                                <Setter Target="FilterStartGroup.(Grid.Column)" Value="0" />
+                                <Setter Target="FilterEndGroup.(Grid.Row)" Value="1" />
+                                <Setter Target="FilterEndGroup.(Grid.Column)" Value="1" />
+                                <Setter Target="SummaryColumn1.Width" Value="*" />
+                                <Setter Target="CachedCard.(Grid.Row)" Value="0" />
+                                <Setter Target="CachedCard.(Grid.Column)" Value="1" />
+                                <Setter Target="OutputCard.(Grid.Row)" Value="1" />
+                                <Setter Target="OutputCard.(Grid.Column)" Value="0" />
+                                <Setter Target="ReasoningCard.(Grid.Row)" Value="1" />
+                                <Setter Target="ReasoningCard.(Grid.Column)" Value="1" />
+                                <Setter Target="FieldColumn1.Width" Value="*" />
+                                <Setter Target="CachedDefinition.(Grid.Row)" Value="0" />
+                                <Setter Target="CachedDefinition.(Grid.Column)" Value="1" />
+                                <Setter Target="OutputDefinition.(Grid.Row)" Value="1" />
+                                <Setter Target="OutputDefinition.(Grid.Column)" Value="0" />
+                                <Setter Target="ReasoningDefinition.(Grid.Row)" Value="1" />
+                                <Setter Target="ReasoningDefinition.(Grid.Column)" Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+
+                        <VisualState x:Name="Wide">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="1050" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter
+                                    Target="LayoutRoot.Margin"
+                                    Value="{ThemeResource PagePadding}" />
+                                <Setter Target="HeaderCommands.(Grid.Row)" Value="0" />
+                                <Setter Target="HeaderCommands.(Grid.Column)" Value="1" />
+                                <Setter Target="FilterColumn1.Width" Value="*" />
+                                <Setter Target="FilterColumn2.Width" Value="*" />
+                                <Setter Target="FilterColumn3.Width" Value="*" />
+                                <Setter Target="FilterModelGroup.(Grid.Row)" Value="0" />
+                                <Setter Target="FilterModelGroup.(Grid.Column)" Value="1" />
+                                <Setter Target="FilterStartGroup.(Grid.Row)" Value="0" />
+                                <Setter Target="FilterStartGroup.(Grid.Column)" Value="2" />
+                                <Setter Target="FilterEndGroup.(Grid.Row)" Value="0" />
+                                <Setter Target="FilterEndGroup.(Grid.Column)" Value="3" />
+                                <Setter Target="SummaryColumn1.Width" Value="*" />
+                                <Setter Target="SummaryColumn2.Width" Value="*" />
+                                <Setter Target="SummaryColumn3.Width" Value="*" />
+                                <Setter Target="CachedCard.(Grid.Row)" Value="0" />
+                                <Setter Target="CachedCard.(Grid.Column)" Value="1" />
+                                <Setter Target="OutputCard.(Grid.Row)" Value="0" />
+                                <Setter Target="OutputCard.(Grid.Column)" Value="2" />
+                                <Setter Target="ReasoningCard.(Grid.Row)" Value="0" />
+                                <Setter Target="ReasoningCard.(Grid.Column)" Value="3" />
+                                <Setter Target="AnalyticsRightColumn.Width" Value="390" />
+                                <Setter Target="ModelDistributionCard.(Grid.Row)" Value="0" />
+                                <Setter Target="ModelDistributionCard.(Grid.Column)" Value="1" />
+                                <Setter Target="FieldColumn1.Width" Value="*" />
+                                <Setter Target="FieldColumn2.Width" Value="*" />
+                                <Setter Target="FieldColumn3.Width" Value="*" />
+                                <Setter Target="CachedDefinition.(Grid.Row)" Value="0" />
+                                <Setter Target="CachedDefinition.(Grid.Column)" Value="1" />
+                                <Setter Target="OutputDefinition.(Grid.Row)" Value="0" />
+                                <Setter Target="OutputDefinition.(Grid.Column)" Value="2" />
+                                <Setter Target="ReasoningDefinition.(Grid.Row)" Value="0" />
+                                <Setter Target="ReasoningDefinition.(Grid.Column)" Value="3" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+
+                <Grid
+                    Grid.Row="0"
+                    ColumnSpacing="12"
+                    RowSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Spacing="3">
+                        <TextBlock
+                            AutomationProperties.HeadingLevel="Level1"
+                            Style="{StaticResource PageTitleStyle}"
+                            Text="Tokens" />
+                        <TextBlock
+                            Style="{StaticResource PageSubtitleStyle}"
+                            Text="查看 Codex 输入、缓存命中、输出与 reasoning Token 的真实记录" />
+                        <StackPanel
+                            Margin="0,6,0,0"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <ProgressRing
+                                Width="16"
+                                Height="16"
+                                AutomationProperties.Name="{x:Bind ViewModel.LoadingStatusText, Mode=OneWay}"
+                                IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource MutedTextStyle}"
+                                Text="{x:Bind ViewModel.DataStatusDisplay, Mode=OneWay}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <CommandBar
+                        x:Name="HeaderCommands"
+                        Grid.Row="1"
+                        Background="Transparent"
+                        DefaultLabelPosition="Right"
+                        IsDynamicOverflowEnabled="True">
+                        <AppBarButton
+                            AutomationProperties.HelpText="重新从当前 Token 数据源加载，并保留筛选条件"
+                            AutomationProperties.Name="刷新 Token 统计"
+                            Command="{x:Bind ViewModel.RefreshCommand, Mode=OneWay}"
+                            Icon="Refresh"
+                            Label="刷新" />
+                    </CommandBar>
+                </Grid>
+
+                <InfoBar
+                    Grid.Row="1"
+                    IsClosable="False"
+                    IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+                    Severity="Error"
+                    Title="无法显示 Token 统计" />
+
+                <Border
+                    Grid.Row="2"
+                    Style="{StaticResource GlassCardStyle}">
+                    <Grid
+                        x:Name="FilterGrid"
+                        ColumnSpacing="12"
+                        RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition x:Name="FilterColumn1" Width="0" />
+                            <ColumnDefinition x:Name="FilterColumn2" Width="0" />
+                            <ColumnDefinition x:Name="FilterColumn3" Width="0" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel
+                            x:Name="FilterRangeGroup"
+                            Grid.Row="0"
+                            Grid.Column="0">
+                            <TextBlock
+                                Style="{StaticResource FilterLabelStyle}"
+                                Text="日期范围" />
+                            <ComboBox
+                                HorizontalAlignment="Stretch"
+                                AutomationProperties.HelpText="选择 Token 统计使用的日期范围"
+                                AutomationProperties.Name="日期范围"
+                                ItemsSource="{x:Bind ViewModel.DateRanges}"
+                                SelectedItem="{x:Bind ViewModel.SelectedDateRange, Mode=TwoWay}"
+                                Style="{StaticResource GlassComboBoxStyle}" />
+                        </StackPanel>
+
+                        <StackPanel
+                            x:Name="FilterModelGroup"
+                            Grid.Row="1"
+                            Grid.Column="0">
+                            <TextBlock
+                                Style="{StaticResource FilterLabelStyle}"
+                                Text="模型" />
+                            <ComboBox
+                                HorizontalAlignment="Stretch"
+                                AutomationProperties.HelpText="筛选一个 Codex 模型，或显示全部模型"
+                                AutomationProperties.Name="模型筛选"
+                                ItemsSource="{x:Bind ViewModel.AvailableModels}"
+                                SelectedItem="{x:Bind ViewModel.SelectedModel, Mode=TwoWay}"
+                                Style="{StaticResource GlassComboBoxStyle}" />
+                        </StackPanel>
+
+                        <StackPanel
+                            x:Name="FilterStartGroup"
+                            Grid.Row="2"
+                            Grid.Column="0">
+                            <TextBlock
+                                Style="{StaticResource FilterLabelStyle}"
+                                Text="自定义开始" />
+                            <DatePicker
+                                HorizontalAlignment="Stretch"
+                                AutomationProperties.HelpText="选择自定义日期范围的开始日期"
+                                AutomationProperties.Name="自定义开始日期"
+                                SelectedDate="{x:Bind ViewModel.CustomStartDate, Mode=TwoWay}"
+                                IsEnabled="{x:Bind ViewModel.IsCustomDateRange, Mode=OneWay}" />
+                        </StackPanel>
+
+                        <StackPanel
+                            x:Name="FilterEndGroup"
+                            Grid.Row="3"
+                            Grid.Column="0">
+                            <TextBlock
+                                Style="{StaticResource FilterLabelStyle}"
+                                Text="自定义结束" />
+                            <DatePicker
+                                HorizontalAlignment="Stretch"
+                                AutomationProperties.HelpText="选择自定义日期范围的结束日期"
+                                AutomationProperties.Name="自定义结束日期"
+                                SelectedDate="{x:Bind ViewModel.CustomEndDate, Mode=TwoWay}"
+                                IsEnabled="{x:Bind ViewModel.IsCustomDateRange, Mode=OneWay}" />
+                        </StackPanel>
+
+                        <InfoBar
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="4"
+                            IsClosable="False"
+                            IsOpen="{x:Bind ViewModel.HasFilterWarning, Mode=OneWay}"
+                            Message="{x:Bind ViewModel.FilterWarning, Mode=OneWay}"
+                            Severity="Warning" />
+                    </Grid>
+                </Border>
+
+                <Grid
+                    x:Name="SummaryGrid"
+                    Grid.Row="3"
+                    ColumnSpacing="12"
+                    RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition x:Name="SummaryColumn1" Width="0" />
+                        <ColumnDefinition x:Name="SummaryColumn2" Width="0" />
+                        <ColumnDefinition x:Name="SummaryColumn3" Width="0" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border
+                        x:Name="InputCard"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        AutomationProperties.HelpText="日志中的 input_tokens；缓存命中量包含在输入量内"
+                        AutomationProperties.Name="{x:Bind ViewModel.TotalInputAccessibleLabel, Mode=OneWay}"
+                        Style="{StaticResource TokenMetricCardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <FontIcon
+                                Foreground="{ThemeResource TokensInputSeriesBrush}"
+                                Glyph="&#xE74B;"
+                                IsHitTestVisible="False" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Margin="0,10,0,2"
+                                Style="{StaticResource MetricValueStyle}"
+                                Text="{x:Bind ViewModel.TotalInputDisplay, Mode=OneWay}" />
+                            <TextBlock
+                                Grid.Row="2"
+                                Style="{StaticResource MetricLabelStyle}"
+                                Text="输入 Tokens" />
+                        </Grid>
+                    </Border>
+
+                    <Border
+                        x:Name="CachedCard"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        AutomationProperties.HelpText="日志中的 cached_input_tokens，是输入 Token 的子集"
+                        AutomationProperties.Name="{x:Bind ViewModel.TotalCachedAccessibleLabel, Mode=OneWay}"
+                        Style="{StaticResource TokenMetricCardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <FontIcon
+                                Foreground="{ThemeResource TokensCachedSeriesBrush}"
+                                Glyph="&#xE968;"
+                                IsHitTestVisible="False" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Margin="0,10,0,2"
+                                Style="{StaticResource MetricValueStyle}"
+                                Text="{x:Bind ViewModel.TotalCachedDisplay, Mode=OneWay}" />
+                            <TextBlock
+                                Grid.Row="2"
+                                Style="{StaticResource MetricLabelStyle}"
+                                Text="缓存命中 Tokens" />
+                        </Grid>
+                    </Border>
+
+                    <Border
+                        x:Name="OutputCard"
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        AutomationProperties.HelpText="日志中的 output_tokens；reasoning 是输出 Token 的子集"
+                        AutomationProperties.Name="{x:Bind ViewModel.TotalOutputAccessibleLabel, Mode=OneWay}"
+                        Style="{StaticResource TokenMetricCardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <FontIcon
+                                Foreground="{ThemeResource TokensOutputSeriesBrush}"
+                                Glyph="&#xE74A;"
+                                IsHitTestVisible="False" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Margin="0,10,0,2"
+                                Style="{StaticResource MetricValueStyle}"
+                                Text="{x:Bind ViewModel.TotalOutputDisplay, Mode=OneWay}" />
+                            <TextBlock
+                                Grid.Row="2"
+                                Style="{StaticResource MetricLabelStyle}"
+                                Text="输出 Tokens" />
+                        </Grid>
+                    </Border>
+
+                    <Border
+                        x:Name="ReasoningCard"
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        AutomationProperties.HelpText="只显示日志明确提供的 reasoning_output_tokens，不进行估算"
+                        AutomationProperties.Name="{x:Bind ViewModel.TotalReasoningAccessibleLabel, Mode=OneWay}"
+                        Style="{StaticResource TokenMetricCardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <FontIcon
+                                Foreground="{ThemeResource TokensReasoningSeriesBrush}"
+                                Glyph="&#xE945;"
+                                IsHitTestVisible="False" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Margin="0,10,0,2"
+                                FontSize="24"
+                                FontWeight="SemiBold"
+                                Foreground="{ThemeResource PageForegroundBrush}"
+                                Text="{x:Bind ViewModel.TotalReasoningDisplay, Mode=OneWay}"
+                                TextTrimming="CharacterEllipsis" />
+                            <TextBlock
+                                Grid.Row="2"
+                                Style="{StaticResource MetricLabelStyle}"
+                                Text="Reasoning Tokens" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid
+                    x:Name="AnalyticsGrid"
+                    Grid.Row="4"
+                    ColumnSpacing="12"
+                    RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition x:Name="AnalyticsRightColumn" Width="0" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border
+                        x:Name="TrendCard"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource DenseGlassCardStyle}">
+                        <StackPanel Spacing="14">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="2">
+                                    <TextBlock
+                                        AutomationProperties.HeadingLevel="Level2"
+                                        Style="{StaticResource SectionTitleStyle}"
+                                        Text="Token 趋势" />
+                                    <TextBlock
+                                        Style="{StaticResource MutedTextStyle}"
+                                        Text="按所选时间范围自动使用小时、天或月聚合" />
+                                </StackPanel>
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Consolas"
+                                    Foreground="{ThemeResource MutedForegroundBrush}"
+                                    Text="UInt64" />
+                            </Grid>
+
+                            <ScrollViewer
+                                HorizontalScrollBarVisibility="Hidden"
+                                HorizontalScrollMode="Auto"
+                                VerticalScrollMode="Disabled">
+                                <StackPanel
+                                    MinWidth="580"
+                                    Orientation="Horizontal"
+                                    Spacing="18">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <Ellipse
+                                            x:Name="InputLegendDot"
+                                            Width="9"
+                                            Height="9"
+                                            Fill="{ThemeResource TokensInputSeriesBrush}" />
+                                        <TextBlock
+                                            Style="{StaticResource SeriesLegendTextStyle}"
+                                            Text="输入" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <Ellipse
+                                            x:Name="CachedLegendDot"
+                                            Width="9"
+                                            Height="9"
+                                            Fill="{ThemeResource TokensCachedSeriesBrush}" />
+                                        <TextBlock
+                                            Style="{StaticResource SeriesLegendTextStyle}"
+                                            Text="缓存命中" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <Ellipse
+                                            x:Name="OutputLegendDot"
+                                            Width="9"
+                                            Height="9"
+                                            Fill="{ThemeResource TokensOutputSeriesBrush}" />
+                                        <TextBlock
+                                            Style="{StaticResource SeriesLegendTextStyle}"
+                                            Text="输出" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <Ellipse
+                                            x:Name="ReasoningLegendDot"
+                                            Width="9"
+                                            Height="9"
+                                            Fill="{ThemeResource TokensReasoningSeriesBrush}" />
+                                        <TextBlock
+                                            Style="{StaticResource SeriesLegendTextStyle}"
+                                            Text="Reasoning" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <InfoBar
+                                IsClosable="False"
+                                IsOpen="True"
+                                Message="{x:Bind ViewModel.ReasoningStatusText, Mode=OneWay}"
+                                Severity="Informational"
+                                Title="Reasoning 字段" />
+
+                            <Grid Height="260">
+                                <Canvas
+                                    x:Name="TrendCanvas"
+                                    AutomationProperties.HelpText="{x:Bind ViewModel.TrendAccessibilitySummary, Mode=OneWay}"
+                                    AutomationProperties.Name="Token 趋势图"
+                                    SizeChanged="TrendCanvas_SizeChanged" />
+                                <TextBlock
+                                    x:Name="EmptyTrendMessage"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource MutedForegroundBrush}"
+                                    Text="当前筛选条件下没有 Token 数据"
+                                    Visibility="Collapsed" />
+                            </Grid>
+
+                            <Expander
+                                AutomationProperties.Name="Token 趋势数据表"
+                                Header="查看趋势数据表">
+                                <ScrollViewer
+                                    HorizontalScrollBarVisibility="Auto"
+                                    HorizontalScrollMode="Auto"
+                                    VerticalScrollMode="Disabled">
+                                    <StackPanel MinWidth="720">
+                                        <Grid
+                                            Padding="8,8"
+                                            BorderBrush="{ThemeResource ChartGridBrush}"
+                                            BorderThickness="0,0,0,1"
+                                            ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.25*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Text="时间" />
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                FontWeight="SemiBold"
+                                                Text="输入" />
+                                            <TextBlock
+                                                Grid.Column="2"
+                                                FontWeight="SemiBold"
+                                                Text="缓存命中" />
+                                            <TextBlock
+                                                Grid.Column="3"
+                                                FontWeight="SemiBold"
+                                                Text="输出" />
+                                            <TextBlock
+                                                Grid.Column="4"
+                                                FontWeight="SemiBold"
+                                                Text="Reasoning" />
+                                        </Grid>
+
+                                        <ItemsControl ItemsSource="{x:Bind ViewModel.TrendPoints}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:TokenTrendPoint">
+                                                    <Grid
+                                                        Padding="8,9"
+                                                        AutomationProperties.Name="{x:Bind AccessibilityLabel}"
+                                                        BorderBrush="{ThemeResource ChartGridBrush}"
+                                                        BorderThickness="0,0,0,1"
+                                                        ColumnSpacing="12">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="1.25*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{x:Bind Label}" />
+                                                        <TextBlock
+                                                            Grid.Column="1"
+                                                            FontFamily="Consolas"
+                                                            Text="{x:Bind InputDisplay}" />
+                                                        <TextBlock
+                                                            Grid.Column="2"
+                                                            FontFamily="Consolas"
+                                                            Text="{x:Bind CachedDisplay}" />
+                                                        <TextBlock
+                                                            Grid.Column="3"
+                                                            FontFamily="Consolas"
+                                                            Text="{x:Bind OutputDisplay}" />
+                                                        <TextBlock
+                                                            Grid.Column="4"
+                                                            FontFamily="Consolas"
+                                                            Text="{x:Bind ReasoningDisplay}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Expander>
+                        </StackPanel>
+                    </Border>
+
+                    <Border
+                        x:Name="ModelDistributionCard"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource DenseGlassCardStyle}">
+                        <StackPanel Spacing="14">
+                            <StackPanel Spacing="2">
+                                <TextBlock
+                                    AutomationProperties.HeadingLevel="Level2"
+                                    Style="{StaticResource SectionTitleStyle}"
+                                    Text="模型分布" />
+                                <TextBlock
+                                    Style="{StaticResource MutedTextStyle}"
+                                    Text="占比按输入与输出 Token 合计计算" />
+                            </StackPanel>
+
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.ModelBreakdown}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ModelTokenBreakdown">
+                                        <Grid
+                                            Margin="0,0,0,16"
+                                            AutomationProperties.Name="{x:Bind AccessibilityLabel}"
+                                            RowSpacing="7">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    FontWeight="SemiBold"
+                                                    Text="{x:Bind Model}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    FontFamily="Consolas"
+                                                    Text="{x:Bind TotalDisplay}" />
+                                            </Grid>
+                                            <ProgressBar
+                                                Grid.Row="1"
+                                                Height="5"
+                                                AutomationProperties.Name="{x:Bind AccessibilityLabel}"
+                                                Foreground="{ThemeResource TokensInputSeriesBrush}"
+                                                IsTabStop="False"
+                                                Maximum="100"
+                                                Value="{x:Bind SharePercent}" />
+                                            <Grid
+                                                Grid.Row="2"
+                                                ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    FontSize="12"
+                                                    Foreground="{ThemeResource MutedForegroundBrush}"
+                                                    Text="{x:Bind DetailDisplay}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    FontSize="12"
+                                                    FontWeight="SemiBold"
+                                                    Text="{x:Bind ShareDisplay}" />
+                                            </Grid>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border
+                    Grid.Row="5"
+                    Style="{StaticResource GlassCardStyle}">
+                    <StackPanel Spacing="16">
+                        <StackPanel Spacing="2">
+                            <TextBlock
+                                AutomationProperties.HeadingLevel="Level2"
+                                Style="{StaticResource SectionTitleStyle}"
+                                Text="字段定义" />
+                            <TextBlock
+                                Style="{StaticResource MutedTextStyle}"
+                                Text="所有 Token 数量均以 System.UInt64 保存和汇总；字段间的子集不会重复计入总量。" />
+                        </StackPanel>
+
+                        <Grid
+                            x:Name="FieldDefinitionsGrid"
+                            ColumnSpacing="18"
+                            RowSpacing="18">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition x:Name="FieldColumn1" Width="0" />
+                                <ColumnDefinition x:Name="FieldColumn2" Width="0" />
+                                <ColumnDefinition x:Name="FieldColumn3" Width="0" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel
+                                x:Name="InputDefinition"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Spacing="5">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <Ellipse
+                                        Width="9"
+                                        Height="9"
+                                        Fill="{ThemeResource TokensInputSeriesBrush}" />
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="输入" />
+                                </StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource MutedTextStyle}"
+                                    Text="Codex 日志的 input_tokens。缓存命中量包含在该字段内。"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel
+                                x:Name="CachedDefinition"
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Spacing="5">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <Ellipse
+                                        Width="9"
+                                        Height="9"
+                                        Fill="{ThemeResource TokensCachedSeriesBrush}" />
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="缓存命中" />
+                                </StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource MutedTextStyle}"
+                                    Text="Codex 日志的 cached_input_tokens，是输入 Token 的子集。"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel
+                                x:Name="OutputDefinition"
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Spacing="5">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <Ellipse
+                                        Width="9"
+                                        Height="9"
+                                        Fill="{ThemeResource TokensOutputSeriesBrush}" />
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="输出" />
+                                </StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource MutedTextStyle}"
+                                    Text="Codex 日志的 output_tokens；reasoning 已包含在输出中。"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel
+                                x:Name="ReasoningDefinition"
+                                Grid.Row="3"
+                                Grid.Column="0"
+                                Spacing="5">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <Ellipse
+                                        Width="9"
+                                        Height="9"
+                                        Fill="{ThemeResource TokensReasoningSeriesBrush}" />
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="Reasoning" />
+                                </StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource MutedTextStyle}"
+                                    Text="只读取 reasoning_output_tokens。字段缺失时显示“日志未提供”，不反推、不补零。"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

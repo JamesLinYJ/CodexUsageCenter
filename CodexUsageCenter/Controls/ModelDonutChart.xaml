@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="CodexUsageCenter.Controls.ModelDonutChart"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    AutomationProperties.HelpText="{x:Bind AccessibleSummary, Mode=OneWay}"
+    AutomationProperties.Name="模型 Token 分布圆环图"
+    ActualThemeChanged="OnActualThemeChanged"
+    d:DesignHeight="190"
+    d:DesignWidth="190"
+    IsTabStop="True"
+    Unloaded="OnUnloaded"
+    mc:Ignorable="d">
+
+    <Grid Background="Transparent">
+        <canvas:CanvasControl
+            x:Name="DonutCanvas"
+            ClearColor="Transparent"
+            Draw="OnDraw" />
+        <StackPanel
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsHitTestVisible="False"
+            Spacing="-2">
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontSize="11"
+                Foreground="{ThemeResource MutedForegroundBrush}"
+                Text="总计" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontSize="18"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource PageForegroundBrush}"
+                Text="{x:Bind TotalText, Mode=OneWay}" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontSize="11"
+                Foreground="{ThemeResource MutedForegroundBrush}"
+                Text="Tokens" />
+        </StackPanel>
+    </Grid>
+</UserControl>

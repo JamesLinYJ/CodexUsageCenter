@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CodexUsageCenter.Application/CodexUsageCenter.Application.csproj" />
+  <Project Path="CodexUsageCenter.Domain/CodexUsageCenter.Domain.csproj" />
+  <Project Path="CodexUsageCenter.Infrastructure/CodexUsageCenter.Infrastructure.csproj" />
+  <Project Path="CodexUsageCenter.Tests/CodexUsageCenter.Tests.csproj" />
+  <Project Path="CodexUsageCenter/CodexUsageCenter.csproj" />
+</Solution>

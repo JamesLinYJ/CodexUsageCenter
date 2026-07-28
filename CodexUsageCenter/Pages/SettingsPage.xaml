@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CodexUsageCenter.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CodexUsageCenter.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:CodexUsageCenter.ViewModels"
+    Background="Transparent"
+    NavigationCacheMode="Required"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <Style x:Key="SettingsLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="SettingsHintStyle" TargetType="TextBlock" BasedOn="{StaticResource MutedTextStyle}">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="SettingsSectionStyle" TargetType="Border" BasedOn="{StaticResource GlassCardStyle}">
+            <Setter Property="Margin" Value="0,0,0,16" />
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <ScrollViewer
+            x:Name="PageScroller"
+            AutomationProperties.Name="设置页面"
+            HorizontalContentAlignment="Stretch"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <Grid
+                x:Name="ContentLayout"
+                MaxWidth="1440"
+                Padding="{StaticResource PagePadding}"
+                HorizontalAlignment="Stretch">
+                <StackPanel Spacing="0">
+                    <Grid Margin="4,0,4,22" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock
+                                AutomationProperties.HeadingLevel="Level1"
+                                Style="{StaticResource PageTitleStyle}"
+                                Text="设置" />
+                            <TextBlock
+                                Margin="0,5,0,0"
+                                Style="{StaticResource PageSubtitleStyle}"
+                                Text="管理日志来源、价格、汇率与显示方式。所有会话内容始终留在本机。" />
+                        </StackPanel>
+                        <Button
+                            Grid.Column="1"
+                            AutomationProperties.HelpText="保存当前页面中的全部设置"
+                            AutomationProperties.Name="保存设置"
+                            Command="{x:Bind ViewModel.SaveCommand}"
+                            Style="{StaticResource GlassButtonStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="16" Glyph="&#xE74E;" />
+                                <TextBlock Text="保存设置" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <InfoBar
+                        Margin="0,0,0,16"
+                        AutomationProperties.LiveSetting="Polite"
+                        IsClosable="True"
+                        IsOpen="{x:Bind ViewModel.IsMessageOpen, Mode=TwoWay}"
+                        Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                        Severity="{x:Bind ViewModel.MessageSeverity, Mode=OneWay}"
+                        Title="{x:Bind ViewModel.StatusTitle, Mode=OneWay}" />
+
+                    <Border Style="{StaticResource SettingsSectionStyle}">
+                        <StackPanel Spacing="16">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock
+                                        AutomationProperties.HeadingLevel="Level2"
+                                        Style="{StaticResource SectionTitleStyle}"
+                                        Text="Codex 日志" />
+                                    <TextBlock
+                                        Margin="0,4,0,0"
+                                        Style="{StaticResource SettingsHintStyle}"
+                                        Text="只读扫描 sessions 与 archived_sessions；不会修改或上传原始 JSONL。" />
+                                </StackPanel>
+                                <Border
+                                    Grid.Column="1"
+                                    Padding="11,6"
+                                    VerticalAlignment="Center"
+                                    Background="{ThemeResource GlassHoverBrush}"
+                                    CornerRadius="12">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <FontIcon
+                                            FontSize="13"
+                                            Foreground="{ThemeResource AccentGreenBrush}"
+                                            Glyph="&#xE930;" />
+                                        <TextBlock
+                                            Style="{StaticResource BodyTextStyle}"
+                                            Text="{x:Bind ViewModel.SyncState, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <ToggleSwitch
+                                AutomationProperties.HelpText="开启后监听 sessions 与 archived_sessions 的新增日志；文件监听异常时会自动对账"
+                                AutomationProperties.Name="自动同步新增日志"
+                                Header="自动同步新增日志"
+                                IsOn="{x:Bind ViewModel.IsAutoSyncEnabled, Mode=TwoWay}"
+                                OffContent="仅手动扫描"
+                                OnContent="实时监听" />
+
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox
+                                    x:Name="LogPathBox"
+                                    AutomationProperties.HelpText="Codex 数据根目录，通常为用户目录下的 .codex"
+                                    AutomationProperties.Name="Codex 日志目录"
+                                    Header="日志根目录"
+                                    PlaceholderText="%USERPROFILE%\.codex"
+                                    Text="{x:Bind ViewModel.CodexRootPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                <Button
+                                    Grid.Column="1"
+                                    Margin="0,24,0,0"
+                                    AutomationProperties.Name="浏览日志目录"
+                                    Click="BrowseFolder_Click"
+                                    Style="{StaticResource GlassButtonStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <FontIcon FontSize="15" Glyph="&#xE8B7;" />
+                                        <TextBlock Text="浏览" />
+                                    </StackPanel>
+                                </Button>
+                                <Button
+                                    Grid.Column="2"
+                                    Margin="0,24,0,0"
+                                    AutomationProperties.HelpText="验证目录并仅解析新增日志"
+                                    AutomationProperties.Name="立即重新扫描日志"
+                                    Command="{x:Bind ViewModel.RescanCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanScan, Mode=OneWay}"
+                                    Style="{StaticResource GlassButtonStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <FontIcon FontSize="15" Glyph="&#xE72C;" />
+                                        <TextBlock Text="重新扫描" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+
+                            <ProgressBar
+                                AutomationProperties.Name="{x:Bind ViewModel.ScanProgressAccessibleText, Mode=OneWay}"
+                                IsIndeterminate="{x:Bind ViewModel.IsScanning, Mode=OneWay}"
+                                ShowPaused="{x:Bind ViewModel.HasScanWarning, Mode=OneWay}" />
+
+                            <Grid
+                                x:Name="HealthGrid"
+                                ColumnSpacing="24"
+                                RowSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SettingsHintStyle}" Text="待处理 / 本次新增" />
+                                    <TextBlock
+                                        Style="{StaticResource BodyTextStyle}"
+                                        Text="{x:Bind ViewModel.IndexedEventsText, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Style="{StaticResource SettingsHintStyle}" Text="上次成功同步" />
+                                    <TextBlock
+                                        Style="{StaticResource BodyTextStyle}"
+                                        Text="{x:Bind ViewModel.LastSyncText, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Style="{StaticResource SettingsHintStyle}" Text="数据健康" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource AccentGreenBrush}"
+                                        Style="{StaticResource BodyTextStyle}"
+                                        Text="{x:Bind ViewModel.DataHealthText, Mode=OneWay}" />
+                                </StackPanel>
+                                <Button
+                                    x:Name="RebuildIndexButton"
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.HelpText="清除本地 SQLite 统计索引并从原始日志重新建立；不会删除 .codex 日志"
+                                    AutomationProperties.Name="重建本地统计索引"
+                                    Click="RebuildIndex_Click"
+                                    IsEnabled="{x:Bind ViewModel.CanScan, Mode=OneWay}"
+                                    Style="{StaticResource GlassButtonStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <FontIcon FontSize="14" Glyph="&#xE777;" />
+                                        <TextBlock Text="重建索引" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SettingsSectionStyle}">
+                        <StackPanel Spacing="16">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock
+                                        AutomationProperties.HeadingLevel="Level2"
+                                        Style="{StaticResource SectionTitleStyle}"
+                                        Text="模型定价" />
+                                    <TextBlock
+                                        Margin="0,4,0,0"
+                                        Style="{StaticResource SettingsHintStyle}"
+                                        Text="单位：USD / 1M Tokens。修改后会按新价格重估全部历史；未知模型费用显示“—”。" />
+                                    <TextBlock
+                                        Margin="0,4,0,0"
+                                        Style="{StaticResource SettingsHintStyle}"
+                                        Text="程序每次启动只同步一次，仅提取本机日志中已检测模型的 models.dev 价格；手动修改会成为本地覆盖。" />
+                                    <TextBlock
+                                        Margin="0,8,0,0"
+                                        FontWeight="SemiBold"
+                                        Text="{x:Bind ViewModel.ModelsDevSyncSummary, Mode=OneWay}" />
+                                    <TextBlock
+                                        Margin="0,2,0,0"
+                                        Style="{StaticResource SettingsHintStyle}"
+                                        Text="{x:Bind ViewModel.ModelsDevSyncDetail, Mode=OneWay}" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Column="1"
+                                    AutomationProperties.Name="添加模型价格"
+                                    Command="{x:Bind ViewModel.AddModelPriceCommand}"
+                                    Style="{StaticResource GlassButtonStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <FontIcon FontSize="14" Glyph="&#xE710;" />
+                                        <TextBlock Text="添加模型" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+
+                            <Grid
+                                x:Name="PriceHeader"
+                                ColumnSpacing="10"
+                                Visibility="Visible">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.55*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="40" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource SettingsHintStyle}" Text="模型" />
+                                <TextBlock Grid.Column="1" Style="{StaticResource SettingsHintStyle}" Text="输入" />
+                                <TextBlock Grid.Column="2" Style="{StaticResource SettingsHintStyle}" Text="缓存读取" />
+                                <TextBlock Grid.Column="3" Style="{StaticResource SettingsHintStyle}" Text="缓存写入" />
+                                <TextBlock Grid.Column="4" Style="{StaticResource SettingsHintStyle}" Text="输出" />
+                            </Grid>
+
+                            <ItemsControl
+                                x:Name="PriceList"
+                                AutomationProperties.Name="模型价格列表"
+                                ItemsSource="{x:Bind ViewModel.ModelPrices, Mode=OneWay}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ModelPriceEditor">
+                                        <Grid
+                                            Margin="0,0,0,10"
+                                            ColumnSpacing="10"
+                                            RowSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.55*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="40" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox
+                                                AutomationProperties.Name="模型名称"
+                                                Header="{x:Bind CompactModelHeader}"
+                                                PlaceholderText="gpt-5"
+                                                Text="{x:Bind Model, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            <NumberBox
+                                                Grid.Column="1"
+                                                AutomationProperties.Name="输入价格"
+                                                Header="{x:Bind CompactInputHeader}"
+                                                Minimum="0"
+                                                SmallChange="0.01"
+                                                SpinButtonPlacementMode="Compact"
+                                                Value="{x:Bind InputPriceEditor, Mode=TwoWay}" />
+                                            <NumberBox
+                                                Grid.Column="2"
+                                                AutomationProperties.Name="缓存读取价格"
+                                                Header="{x:Bind CompactCacheReadHeader}"
+                                                Minimum="0"
+                                                SmallChange="0.01"
+                                                SpinButtonPlacementMode="Compact"
+                                                Value="{x:Bind CacheReadPriceEditor, Mode=TwoWay}" />
+                                            <NumberBox
+                                                Grid.Column="3"
+                                                AutomationProperties.Name="缓存写入价格"
+                                                Header="{x:Bind CompactCacheWriteHeader}"
+                                                Minimum="0"
+                                                SmallChange="0.01"
+                                                SpinButtonPlacementMode="Compact"
+                                                Value="{x:Bind CacheWritePriceEditor, Mode=TwoWay}" />
+                                            <NumberBox
+                                                Grid.Column="4"
+                                                AutomationProperties.Name="输出价格"
+                                                Header="{x:Bind CompactOutputHeader}"
+                                                Minimum="0"
+                                                SmallChange="0.01"
+                                                SpinButtonPlacementMode="Compact"
+                                                Value="{x:Bind OutputPriceEditor, Mode=TwoWay}" />
+                                            <Button
+                                                Grid.Column="5"
+                                                Width="36"
+                                                Height="36"
+                                                Padding="0"
+                                                VerticalAlignment="Bottom"
+                                                AutomationProperties.Name="删除此模型价格"
+                                                Click="RemovePrice_Click"
+                                                Style="{StaticResource GlassButtonStyle}"
+                                                Tag="{x:Bind}">
+                                                <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid x:Name="TwoColumnSettings" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition x:Name="SettingsSecondColumn" Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Style="{StaticResource SettingsSectionStyle}">
+                            <StackPanel Spacing="16">
+                                <StackPanel>
+                                    <TextBlock
+                                        AutomationProperties.HeadingLevel="Level2"
+                                        Style="{StaticResource SectionTitleStyle}"
+                                        Text="货币与汇率" />
+                                    <TextBlock
+                                        Margin="0,4,0,0"
+                                        Style="{StaticResource SettingsHintStyle}"
+                                        Text="价格以 USD 保存；显示金额按当前汇率动态换算。" />
+                                </StackPanel>
+
+                                <ToggleSwitch
+                                    AutomationProperties.HelpText="开启后每天从欧洲中央银行获取参考汇率"
+                                    AutomationProperties.Name="自动获取 ECB 汇率"
+                                    Header="自动获取 ECB 汇率"
+                                    IsOn="{x:Bind ViewModel.IsAutomaticExchangeRate, Mode=TwoWay}"
+                                    OffContent="手动"
+                                    OnContent="自动" />
+
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox
+                                        AutomationProperties.Name="显示货币"
+                                        Header="显示货币"
+                                        ItemsSource="{x:Bind ViewModel.AvailableCurrencies}"
+                                        SelectedItem="{x:Bind ViewModel.SelectedCurrency, Mode=TwoWay}"
+                                        Style="{StaticResource GlassComboBoxStyle}" />
+                                    <NumberBox
+                                        Grid.Column="1"
+                                        AutomationProperties.HelpText="一美元可兑换的目标货币数量"
+                                        AutomationProperties.Name="手动美元汇率"
+                                        Header="1 USD 兑换"
+                                        IsEnabled="{x:Bind ViewModel.IsManualExchangeRate, Mode=OneWay}"
+                                        Minimum="0.000001"
+                                        SmallChange="0.01"
+                                        SpinButtonPlacementMode="Compact"
+                                        Value="{x:Bind ViewModel.ManualExchangeRateEditor, Mode=TwoWay}" />
+                                </Grid>
+
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource SettingsHintStyle}" Text="当前汇率" />
+                                        <TextBlock
+                                            Style="{StaticResource BodyTextStyle}"
+                                            Text="{x:Bind ViewModel.ExchangeRateSummary, Mode=OneWay}" />
+                                        <TextBlock
+                                            Margin="0,3,0,0"
+                                            Style="{StaticResource SettingsHintStyle}"
+                                            Text="{x:Bind ViewModel.ExchangeRateUpdatedText, Mode=OneWay}" />
+                                    </StackPanel>
+                                    <Button
+                                        Grid.Column="1"
+                                        AutomationProperties.Name="刷新 ECB 汇率"
+                                        Command="{x:Bind ViewModel.RefreshExchangeRateCommand}"
+                                        IsEnabled="{x:Bind ViewModel.CanRefreshExchangeRate, Mode=OneWay}"
+                                        Style="{StaticResource GlassButtonStyle}">
+                                        <FontIcon FontSize="15" Glyph="&#xE72C;" />
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border
+                            x:Name="AppearanceCard"
+                            Grid.Column="1"
+                            Style="{StaticResource SettingsSectionStyle}">
+                            <StackPanel Spacing="16">
+                                <StackPanel>
+                                    <TextBlock
+                                        AutomationProperties.HeadingLevel="Level2"
+                                        Style="{StaticResource SectionTitleStyle}"
+                                        Text="外观" />
+                                    <TextBlock
+                                        Margin="0,4,0,0"
+                                        Style="{StaticResource SettingsHintStyle}"
+                                        Text="高对比度开启时会自动禁用透明材质与阴影。" />
+                                </StackPanel>
+
+                                <ComboBox
+                                    AutomationProperties.Name="应用主题"
+                                    Header="主题"
+                                    ItemsSource="{x:Bind ViewModel.AvailableThemes}"
+                                    SelectedItem="{x:Bind ViewModel.SelectedTheme, Mode=TwoWay}"
+                                    Style="{StaticResource GlassComboBoxStyle}" />
+
+                                <StackPanel Spacing="8">
+                                    <Grid>
+                                        <TextBlock Style="{StaticResource SettingsLabelStyle}" Text="玻璃遮罩强度" />
+                                        <TextBlock
+                                            HorizontalAlignment="Right"
+                                            Style="{StaticResource SettingsHintStyle}"
+                                            Text="{x:Bind ViewModel.GlassOpacityText, Mode=OneWay}" />
+                                    </Grid>
+                                    <Slider
+                                        AutomationProperties.HelpText="调整卡片和底部导航的玻璃遮罩强度"
+                                        AutomationProperties.Name="玻璃遮罩强度"
+                                        Maximum="0.85"
+                                        Minimum="0.18"
+                                        SmallChange="0.01"
+                                        StepFrequency="0.01"
+                                        Value="{x:Bind ViewModel.GlassOpacity, Mode=TwoWay}" />
+                                    <TextBlock
+                                        Style="{StaticResource SettingsHintStyle}"
+                                        Text="调低后桌面背景更明显；内容密集区域仍会保留可读性遮罩。" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Border Style="{StaticResource SettingsSectionStyle}">
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border
+                                Width="48"
+                                Height="48"
+                                Background="{ThemeResource GlassHoverBrush}"
+                                CornerRadius="16">
+                                <FontIcon
+                                    FontSize="23"
+                                    Foreground="{ThemeResource AccentCyanBrush}"
+                                    Glyph="&#xE72E;" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="5">
+                                <TextBlock
+                                    AutomationProperties.HeadingLevel="Level2"
+                                    Style="{StaticResource SectionTitleStyle}"
+                                    Text="隐私与数据边界" />
+                                <TextBlock
+                                    Style="{StaticResource BodyTextStyle}"
+                                    Text="应用只保存时间、会话标识、模型和 Token 用量等统计元数据；不会保存提示词、回复内容或工具参数。"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsHintStyle}"
+                                    Text="每次启动仅访问一次 models.dev 公共目录；自动非 USD 汇率会访问 ECB。两者都不会携带日志或 Token。SQLite 索引位于应用本地数据目录，卸载或系统“重置”会移除索引，但不会改动 .codex 原始日志。"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="WindowStates">
+                        <VisualState x:Name="Wide">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="1050" />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Medium">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="900" />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState x:Name="Compact">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="0" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="ContentLayout.Padding" Value="{StaticResource CompactPagePadding}" />
+                                <Setter Target="TwoColumnSettings.ColumnSpacing" Value="0" />
+                                <Setter Target="SettingsSecondColumn.Width" Value="0" />
+                                <Setter Target="AppearanceCard.(Grid.Column)" Value="0" />
+                                <Setter Target="AppearanceCard.(Grid.Row)" Value="1" />
+                                <Setter Target="RebuildIndexButton.(Grid.Column)" Value="0" />
+                                <Setter Target="RebuildIndexButton.(Grid.ColumnSpan)" Value="3" />
+                                <Setter Target="RebuildIndexButton.(Grid.Row)" Value="1" />
+                                <Setter Target="RebuildIndexButton.HorizontalAlignment" Value="Left" />
+                                <Setter Target="PriceHeader.Visibility" Value="Collapsed" />
+                                <Setter Target="PriceList.Margin" Value="0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "CodexUsageCenter (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "CodexUsageCenter (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

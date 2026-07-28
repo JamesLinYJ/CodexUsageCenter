@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="CodexUsageCenter.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CodexUsageCenter"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Codex 用量中心"
+    mc:Ignorable="d">
+    <Grid
+        x:Name="WindowRoot"
+        Background="{ThemeResource WindowBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid
+            x:Name="AmbientLayer"
+            Grid.RowSpan="2"
+            IsHitTestVisible="False">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Offset="0" Color="#74011722" />
+                    <GradientStop Offset="0.28" Color="#65020D17" />
+                    <GradientStop Offset="0.58" Color="#6B210D1C" />
+                    <GradientStop Offset="0.82" Color="#69050F21" />
+                    <GradientStop Offset="1" Color="#78020D17" />
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <Ellipse
+                Width="900"
+                Height="900"
+                Margin="-300,-390,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Opacity="0.72">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Offset="0" Color="#B44FF4FF" />
+                        <GradientStop Offset="0.25" Color="#7B23C9E5" />
+                        <GradientStop Offset="0.55" Color="#3C2A70D3" />
+                        <GradientStop Offset="1" Color="#002A70D3" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <Ellipse
+                Width="820"
+                Height="820"
+                Margin="0,-80,-330,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Opacity="0.67">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Offset="0" Color="#ADF9A34E" />
+                        <GradientStop Offset="0.24" Color="#86F36C40" />
+                        <GradientStop Offset="0.5" Color="#4EF4457B" />
+                        <GradientStop Offset="0.76" Color="#222A5CD0" />
+                        <GradientStop Offset="1" Color="#002A5CD0" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <Ellipse
+                Width="720"
+                Height="720"
+                Margin="-230,0,0,-300"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Opacity="0.69">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Offset="0" Color="#AAFF4EA3" />
+                        <GradientStop Offset="0.25" Color="#75A23CFA" />
+                        <GradientStop Offset="0.52" Color="#3A315DE2" />
+                        <GradientStop Offset="1" Color="#00315DE2" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <Ellipse
+                Width="700"
+                Height="700"
+                Margin="0,0,-250,-320"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Opacity="0.66">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Offset="0" Color="#A246F8D8" />
+                        <GradientStop Offset="0.28" Color="#6852D6E8" />
+                        <GradientStop Offset="0.6" Color="#2D2579D8" />
+                        <GradientStop Offset="1" Color="#002579D8" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <Border
+                Width="980"
+                Height="190"
+                Margin="0,-70,-240,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                CornerRadius="95"
+                Opacity="0.22"
+                RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <RotateTransform Angle="-24" />
+                </Border.RenderTransform>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                        <GradientStop Offset="0" Color="#0016E9FF" />
+                        <GradientStop Offset="0.18" Color="#4916E9FF" />
+                        <GradientStop Offset="0.42" Color="#8BFFFFFF" />
+                        <GradientStop Offset="0.57" Color="#82FFD86C" />
+                        <GradientStop Offset="0.78" Color="#54FF5A64" />
+                        <GradientStop Offset="1" Color="#00FF5A64" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <Border
+                Width="760"
+                Height="128"
+                Margin="-210,160,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                CornerRadius="64"
+                Opacity="0.18"
+                RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <RotateTransform Angle="31" />
+                </Border.RenderTransform>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                        <GradientStop Offset="0" Color="#005AF6E7" />
+                        <GradientStop Offset="0.24" Color="#5A5AF6E7" />
+                        <GradientStop Offset="0.48" Color="#82A86CFF" />
+                        <GradientStop Offset="0.72" Color="#62FF68B7" />
+                        <GradientStop Offset="1" Color="#00FF68B7" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <Ellipse
+                Width="260"
+                Height="260"
+                Margin="0,150,170,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Opacity="0.72">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Offset="0" Color="#D6FFF8B2" />
+                        <GradientStop Offset="0.16" Color="#9DFFBE5A" />
+                        <GradientStop Offset="0.48" Color="#4DFF6F62" />
+                        <GradientStop Offset="1" Color="#00FF6F62" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+        </Grid>
+
+        <TitleBar
+            x:Name="AppTitleBar"
+            Background="Transparent"
+            IsBackButtonVisible="False"
+            IsPaneToggleButtonVisible="False"
+            Subtitle="本机 Codex 统计"
+            Title="Codex 用量中心">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <Frame
+            x:Name="RootFrame"
+            Grid.Row="1"
+            Background="Transparent" />
+    </Grid>
+</Window>

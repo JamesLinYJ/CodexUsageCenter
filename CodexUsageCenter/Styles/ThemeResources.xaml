@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="WindowBackgroundBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="PageForegroundBrush" Color="#FFF5FAFF" />
+            <SolidColorBrush x:Key="MutedForegroundBrush" Color="#FFD2E3EE" />
+            <AcrylicBrush
+                x:Key="GlassCardBrush"
+                FallbackColor="#D0133442"
+                TintColor="#FF0B2A36"
+                TintLuminosityOpacity="0.24"
+                TintOpacity="0.15" />
+            <AcrylicBrush
+                x:Key="GlassCardDenseBrush"
+                FallbackColor="#E0173846"
+                TintColor="#FF123342"
+                TintLuminosityOpacity="0.3"
+                TintOpacity="0.2" />
+            <SolidColorBrush x:Key="GlassHoverBrush" Color="#45FFFFFF" />
+            <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#DFFFFFFF" />
+                <GradientStop Offset="0.18" Color="#8DFFFFFF" />
+                <GradientStop Offset="0.42" Color="#536CE8FF" />
+                <GradientStop Offset="0.68" Color="#61FFD1A5" />
+                <GradientStop Offset="0.86" Color="#43D185FF" />
+                <GradientStop Offset="1" Color="#96FFFFFF" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GlassInnerHighlightBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#AFFFFFFF" />
+                <GradientStop Offset="0.22" Color="#34FFFFFF" />
+                <GradientStop Offset="0.72" Color="#18FFFFFF" />
+                <GradientStop Offset="1" Color="#70FFFFFF" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="ChartGridBrush" Color="#42FFFFFF" />
+            <LinearGradientBrush x:Key="DockBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#6AFFFFFF" />
+                <GradientStop Offset="0.2" Color="#32DAF7FF" />
+                <GradientStop Offset="0.55" Color="#1F6E73C7" />
+                <GradientStop Offset="0.78" Color="#30FFAD78" />
+                <GradientStop Offset="1" Color="#3A172C4B" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="AccentBlueBrush" Color="#FF7CC4FF" />
+            <SolidColorBrush x:Key="AccentCyanBrush" Color="#FF58F0E7" />
+            <SolidColorBrush x:Key="AccentPurpleBrush" Color="#FFC5A5FF" />
+            <SolidColorBrush x:Key="AccentGreenBrush" Color="#FF5DF0B8" />
+            <SolidColorBrush x:Key="AccentOrangeBrush" Color="#FFFFC27A" />
+            <SolidColorBrush x:Key="PositiveBrush" Color="#FF5DF0B8" />
+            <SolidColorBrush x:Key="NegativeBrush" Color="#FFFF899A" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#FFFFD37A" />
+            <SolidColorBrush x:Key="NavCheckedBackgroundBrush" Color="#C74B92E8" />
+            <SolidColorBrush x:Key="NavCheckedForegroundBrush" Color="#FFFFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="WindowBackgroundBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="PageForegroundBrush" Color="#FFF4F9FF" />
+            <SolidColorBrush x:Key="MutedForegroundBrush" Color="#FFD2E3EE" />
+            <AcrylicBrush
+                x:Key="GlassCardBrush"
+                FallbackColor="#D10B2735"
+                TintColor="#FF071F2C"
+                TintLuminosityOpacity="0.23"
+                TintOpacity="0.14" />
+            <AcrylicBrush
+                x:Key="GlassCardDenseBrush"
+                FallbackColor="#E10E2B3A"
+                TintColor="#FF0B2634"
+                TintLuminosityOpacity="0.29"
+                TintOpacity="0.19" />
+            <SolidColorBrush x:Key="GlassHoverBrush" Color="#503C617D" />
+            <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#E6FFFFFF" />
+                <GradientStop Offset="0.18" Color="#91FFFFFF" />
+                <GradientStop Offset="0.42" Color="#596CE8FF" />
+                <GradientStop Offset="0.68" Color="#67FFD1A5" />
+                <GradientStop Offset="0.86" Color="#47D185FF" />
+                <GradientStop Offset="1" Color="#9BFFFFFF" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GlassInnerHighlightBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#B8FFFFFF" />
+                <GradientStop Offset="0.22" Color="#3AFFFFFF" />
+                <GradientStop Offset="0.72" Color="#1AFFFFFF" />
+                <GradientStop Offset="1" Color="#78FFFFFF" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="ChartGridBrush" Color="#42FFFFFF" />
+            <LinearGradientBrush x:Key="DockBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#70FFFFFF" />
+                <GradientStop Offset="0.2" Color="#36DDF8FF" />
+                <GradientStop Offset="0.54" Color="#2A243C62" />
+                <GradientStop Offset="0.78" Color="#35F39D6C" />
+                <GradientStop Offset="1" Color="#4B111E32" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="AccentBlueBrush" Color="#FF7CC4FF" />
+            <SolidColorBrush x:Key="AccentCyanBrush" Color="#FF58F0E7" />
+            <SolidColorBrush x:Key="AccentPurpleBrush" Color="#FFC5A5FF" />
+            <SolidColorBrush x:Key="AccentGreenBrush" Color="#FF5DF0B8" />
+            <SolidColorBrush x:Key="AccentOrangeBrush" Color="#FFFFC27A" />
+            <SolidColorBrush x:Key="PositiveBrush" Color="#FF5DF0B8" />
+            <SolidColorBrush x:Key="NegativeBrush" Color="#FFFF899A" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#FFFFD37A" />
+            <SolidColorBrush x:Key="NavCheckedBackgroundBrush" Color="#C74B92E8" />
+            <SolidColorBrush x:Key="NavCheckedForegroundBrush" Color="#FFFFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="WindowBackgroundBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="PageForegroundBrush" Color="#FF0B2236" />
+            <SolidColorBrush x:Key="MutedForegroundBrush" Color="#FF355267" />
+            <AcrylicBrush
+                x:Key="GlassCardBrush"
+                FallbackColor="#E9E6F5F7"
+                TintColor="#FFF0FCFD"
+                TintLuminosityOpacity="0.5"
+                TintOpacity="0.17" />
+            <AcrylicBrush
+                x:Key="GlassCardDenseBrush"
+                FallbackColor="#F2E7F3F5"
+                TintColor="#FFF4FCFD"
+                TintLuminosityOpacity="0.58"
+                TintOpacity="0.24" />
+            <SolidColorBrush x:Key="GlassHoverBrush" Color="#8AFFFFFF" />
+            <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#FFFFFFFF" />
+                <GradientStop Offset="0.18" Color="#C7FFFFFF" />
+                <GradientStop Offset="0.42" Color="#7C54B8EE" />
+                <GradientStop Offset="0.68" Color="#85F8B989" />
+                <GradientStop Offset="0.86" Color="#6D8B6FE6" />
+                <GradientStop Offset="1" Color="#E8FFFFFF" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GlassInnerHighlightBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#F0FFFFFF" />
+                <GradientStop Offset="0.22" Color="#76FFFFFF" />
+                <GradientStop Offset="0.72" Color="#48FFFFFF" />
+                <GradientStop Offset="1" Color="#CAFFFFFF" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="ChartGridBrush" Color="#52122D42" />
+            <LinearGradientBrush x:Key="DockBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#C0FFFFFF" />
+                <GradientStop Offset="0.2" Color="#6BE8FBFF" />
+                <GradientStop Offset="0.54" Color="#3E73B3DD" />
+                <GradientStop Offset="0.78" Color="#59FFC995" />
+                <GradientStop Offset="1" Color="#69AFCFE5" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="AccentBlueBrush" Color="#FF0067C0" />
+            <SolidColorBrush x:Key="AccentCyanBrush" Color="#FF006B73" />
+            <SolidColorBrush x:Key="AccentPurpleBrush" Color="#FF6B2FB8" />
+            <SolidColorBrush x:Key="AccentGreenBrush" Color="#FF087A55" />
+            <SolidColorBrush x:Key="AccentOrangeBrush" Color="#FF9A4D00" />
+            <SolidColorBrush x:Key="PositiveBrush" Color="#FF087A55" />
+            <SolidColorBrush x:Key="NegativeBrush" Color="#FFC42B42" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#FF8B5A00" />
+            <SolidColorBrush x:Key="NavCheckedBackgroundBrush" Color="#FF0067C0" />
+            <SolidColorBrush x:Key="NavCheckedForegroundBrush" Color="#FFFFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush
+                x:Key="WindowBackgroundBrush"
+                Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="PageForegroundBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="MutedForegroundBrush"
+                Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush
+                x:Key="GlassCardBrush"
+                Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="GlassCardDenseBrush"
+                Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="GlassHoverBrush"
+                Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush
+                x:Key="GlassBorderBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="GlassInnerHighlightBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="ChartGridBrush"
+                Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush
+                x:Key="DockBrush"
+                Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush
+                x:Key="AccentBlueBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="AccentCyanBrush"
+                Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush
+                x:Key="AccentPurpleBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="AccentGreenBrush"
+                Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush
+                x:Key="AccentOrangeBrush"
+                Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush
+                x:Key="PositiveBrush"
+                Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush
+                x:Key="NegativeBrush"
+                Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush
+                x:Key="WarningBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="NavCheckedBackgroundBrush"
+                Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush
+                x:Key="NavCheckedForegroundBrush"
+                Color="{ThemeResource SystemColorHighlightTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Thickness x:Key="PagePadding">24,18,24,122</Thickness>
+    <Thickness x:Key="CompactPagePadding">16,12,16,112</Thickness>
+    <CornerRadius x:Key="GlassCornerRadius">24</CornerRadius>
+    <CornerRadius x:Key="CompactCornerRadius">16</CornerRadius>
+    <ThemeShadow x:Key="SharedShadow" />
+
+    <Style x:Key="GlassCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource GlassCardBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource GlassBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1.25" />
+        <Setter Property="CornerRadius" Value="{StaticResource GlassCornerRadius}" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <ThemeShadow />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DenseGlassCardStyle" TargetType="Border" BasedOn="{StaticResource GlassCardStyle}">
+        <Setter Property="Background" Value="{ThemeResource GlassCardDenseBrush}" />
+    </Style>
+
+    <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Display" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource PageForegroundBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="PageSubtitleStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Text" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{ThemeResource MutedForegroundBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Display" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource PageForegroundBrush}" />
+    </Style>
+
+    <Style x:Key="MetricLabelStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Text" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{ThemeResource MutedForegroundBrush}" />
+    </Style>
+
+    <Style x:Key="MetricValueStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Display" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource PageForegroundBrush}" />
+    </Style>
+
+    <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Text" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{ThemeResource PageForegroundBrush}" />
+    </Style>
+
+    <Style x:Key="MutedTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource MutedForegroundBrush}" />
+    </Style>
+
+    <Style x:Key="GlassButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource GlassCardBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource PageForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource GlassBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="14,9" />
+    </Style>
+
+    <Style x:Key="GlassComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="Background" Value="{ThemeResource GlassCardBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource PageForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource GlassBorderBrush}" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="10,6" />
+    </Style>
+
+    <Style x:Key="BottomNavToggleStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{ThemeResource MutedForegroundBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="18,10" />
+        <Setter Property="MinWidth" Value="118" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid
+                        x:Name="Root"
+                        MinWidth="{TemplateBinding MinWidth}"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="15">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="Root.Background" Value="{ThemeResource GlassHoverBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="Root.Opacity" Value="0.82" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="Root.Opacity" Value="0.45" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="CheckStates">
+                                <VisualState x:Name="Unchecked" />
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter
+                                            Target="Root.Background"
+                                            Value="{ThemeResource NavCheckedBackgroundBrush}" />
+                                        <Setter
+                                            Target="ContentPresenter.Foreground"
+                                            Value="{ThemeResource NavCheckedForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Indeterminate" />
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Unfocused" />
+                                <VisualState x:Name="PointerFocused" />
+                                <VisualState x:Name="Focused">
+                                    <VisualState.Setters>
+                                        <Setter Target="FocusVisual.Visibility" Value="Visible" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter
+                            x:Name="ContentPresenter"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <Border
+                            x:Name="FocusVisual"
+                            Margin="2"
+                            BorderBrush="{ThemeResource SystemControlFocusVisualPrimaryBrush}"
+                            BorderThickness="2"
+                            CornerRadius="13"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
