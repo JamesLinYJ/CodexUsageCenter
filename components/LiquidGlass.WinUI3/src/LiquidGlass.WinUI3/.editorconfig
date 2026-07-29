@@ -1,0 +1,5 @@
+[**/XamlTypeInfo.g.cs]
+# WinUI emits public IXamlMetadataProvider glue with nullable-oblivious WinRT
+# return types. The first-release API remains in PublicAPI.Unshipped.txt; only the
+# analyzer's inability to resolve those generated signatures is suppressed.
+dotnet_diagnostic.RS0041.severity = none

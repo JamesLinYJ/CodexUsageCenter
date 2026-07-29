@@ -13,6 +13,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     public const string SystemTheme = "跟随系统";
     public const string LightTheme = "浅色";
     public const string DarkTheme = "深色";
+    public const string AutomaticGlassQuality = "自动";
+    public const string HighGlassQuality = "高质量";
+    public const string EnergySaverGlassQuality = "节能";
 
     private readonly ISettingsService _settingsService;
     private readonly IPricingService _pricingService;
@@ -39,6 +42,12 @@ public sealed partial class SettingsViewModel : ObservableObject
         _importer = importer;
 
         AvailableThemes = [SystemTheme, LightTheme, DarkTheme];
+        AvailableGlassQualities =
+        [
+            AutomaticGlassQuality,
+            HighGlassQuality,
+            EnergySaverGlassQuality,
+        ];
         AvailableCurrencies =
         [
             "USD", "EUR", "JPY", "BGN", "CZK", "DKK", "GBP", "HUF",
@@ -51,7 +60,11 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public event EventHandler<string>? ThemeChangeRequested;
 
+    public event EventHandler? GlassPreferencesChangeRequested;
+
     public ObservableCollection<string> AvailableThemes { get; }
+
+    public ObservableCollection<string> AvailableGlassQualities { get; }
 
     public ObservableCollection<string> AvailableCurrencies { get; }
 
@@ -83,6 +96,22 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(GlassOpacityText))]
     public partial double GlassOpacity { get; set; } = 0.42d;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(MaximumGlassFrameRateText))]
+    public partial string SelectedGlassQuality { get; set; } =
+        AutomaticGlassQuality;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(MaximumGlassFrameRateText))]
+    public partial double MaximumGlassFrameRate { get; set; } = 60d;
+
+    [ObservableProperty]
+    public partial string GlassRendererState { get; set; } = "尚未附加";
+
+    [ObservableProperty]
+    public partial string GlassRendererDetail { get; set; } =
+        "等待窗口实时材质初始化";
 
     [ObservableProperty]
     public partial bool IsScanning { get; set; }
@@ -148,6 +177,11 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public string GlassOpacityText => $"{GlassOpacity:P0}";
 
+    public string MaximumGlassFrameRateText =>
+        SelectedGlassQuality == EnergySaverGlassQuality
+            ? $"{Math.Min(Math.Round(MaximumGlassFrameRate), 30d):0} FPS（节能上限）"
+            : $"{Math.Round(MaximumGlassFrameRate):0} FPS";
+
     public async Task InitializeAsync()
     {
         if (_initialized || _isInitializing)
@@ -170,6 +204,14 @@ public sealed partial class SettingsViewModel : ObservableObject
             ManualExchangeRateEditor = DecimalToEditor(settings.ManualUsdRate, 1d);
             SelectedTheme = ThemeToDisplayName(settings.ThemeMode);
             GlassOpacity = Math.Clamp(settings.GlassOpacity, 0.18d, 0.85d);
+            LiquidGlassPreferences liquidGlass =
+                settings.GetEffectiveLiquidGlass();
+            SelectedGlassQuality =
+                GlassQualityToDisplayName(liquidGlass.Quality);
+            MaximumGlassFrameRate = Math.Clamp(
+                liquidGlass.MaximumFrameRate,
+                15,
+                120);
             IsAutoSyncEnabled = settings.AutoSync;
 
             ReplaceModelPrices(await pricesTask);
@@ -322,9 +364,44 @@ public sealed partial class SettingsViewModel : ObservableObject
         ShowMessage(title, message, InfoBarSeverity.Error);
     }
 
+    public void UpdateLiquidGlassStatus(
+        string state,
+        string detail)
+    {
+        GlassRendererState = state;
+        GlassRendererDetail = detail;
+    }
+
     partial void OnSelectedThemeChanged(string value)
     {
-        ThemeChangeRequested?.Invoke(this, value);
+        if (!_isInitializing)
+        {
+            ThemeChangeRequested?.Invoke(this, value);
+        }
+    }
+
+    partial void OnGlassOpacityChanged(double value)
+    {
+        if (!_isInitializing)
+        {
+            GlassPreferencesChangeRequested?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    partial void OnSelectedGlassQualityChanged(string value)
+    {
+        if (!_isInitializing)
+        {
+            GlassPreferencesChangeRequested?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    partial void OnMaximumGlassFrameRateChanged(double value)
+    {
+        if (!_isInitializing)
+        {
+            GlassPreferencesChangeRequested?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     partial void OnSelectedCurrencyChanged(string value)
@@ -672,7 +749,13 @@ public sealed partial class SettingsViewModel : ObservableObject
             manualRate,
             ResolveThemeMode(SelectedTheme),
             Math.Clamp(GlassOpacity, 0.18d, 0.85d),
-            IsAutoSyncEnabled);
+            IsAutoSyncEnabled,
+            new LiquidGlassPreferences(
+                ResolveGlassQuality(SelectedGlassQuality),
+                Math.Clamp(
+                    (int)Math.Round(MaximumGlassFrameRate),
+                    15,
+                    120)));
     }
 
     private void ReplaceModelPrices(IReadOnlyList<ModelPrice> prices)
@@ -791,6 +874,24 @@ public sealed partial class SettingsViewModel : ObservableObject
         };
         return ResolveEnumByName<AppThemeMode>(intent);
     }
+
+    private static string GlassQualityToDisplayName(
+        LiquidGlassQualityMode quality) =>
+        quality switch
+        {
+            LiquidGlassQualityMode.High => HighGlassQuality,
+            LiquidGlassQualityMode.EnergySaver => EnergySaverGlassQuality,
+            _ => AutomaticGlassQuality,
+        };
+
+    private static LiquidGlassQualityMode ResolveGlassQuality(
+        string displayName) =>
+        displayName switch
+        {
+            HighGlassQuality => LiquidGlassQualityMode.High,
+            EnergySaverGlassQuality => LiquidGlassQualityMode.EnergySaver,
+            _ => LiquidGlassQualityMode.Auto,
+        };
 
     private static bool IsAutomaticMode(ExchangeRateMode mode)
     {

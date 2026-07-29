@@ -1,0 +1,35 @@
+<Project>
+  <PropertyGroup>
+    <_LiquidGlassResourceRoot>$(MSBuildThisFileDirectory)resources</_LiquidGlassResourceRoot>
+  </PropertyGroup>
+
+  <!-- Copy after PRI generation so the library PRI and XBF are not re-indexed as
+       application resources, which would create duplicate MRT resource keys. -->
+  <Target Name="CopyLiquidGlassWinUI3ResourcesToOutput"
+          AfterTargets="Build">
+    <MakeDir Directories="$(OutDir)LiquidGlass.WinUI3\Themes" />
+    <Copy SourceFiles="$(_LiquidGlassResourceRoot)\LiquidGlass.WinUI3.pri"
+          DestinationFiles="$(OutDir)LiquidGlass.WinUI3.pri"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(_LiquidGlassResourceRoot)\LiquidGlass.WinUI3\Themes\Generic.xaml"
+          DestinationFiles="$(OutDir)LiquidGlass.WinUI3\Themes\Generic.xaml"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(_LiquidGlassResourceRoot)\LiquidGlass.WinUI3\Themes\Generic.xbf"
+          DestinationFiles="$(OutDir)LiquidGlass.WinUI3\Themes\Generic.xbf"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyLiquidGlassWinUI3ResourcesToPublish"
+          AfterTargets="Publish">
+    <MakeDir Directories="$(PublishDir)LiquidGlass.WinUI3\Themes" />
+    <Copy SourceFiles="$(_LiquidGlassResourceRoot)\LiquidGlass.WinUI3.pri"
+          DestinationFiles="$(PublishDir)LiquidGlass.WinUI3.pri"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(_LiquidGlassResourceRoot)\LiquidGlass.WinUI3\Themes\Generic.xaml"
+          DestinationFiles="$(PublishDir)LiquidGlass.WinUI3\Themes\Generic.xaml"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(_LiquidGlassResourceRoot)\LiquidGlass.WinUI3\Themes\Generic.xbf"
+          DestinationFiles="$(PublishDir)LiquidGlass.WinUI3\Themes\Generic.xbf"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

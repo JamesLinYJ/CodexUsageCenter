@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <!--
+      NuGet's legacy package analyzer assumes compile assets also exist under lib/
+      and therefore reports NU5131/NU5128 for the documented ref/ + RID-specific
+      runtimes/ layout. Pack-NuGet.ps1 replaces that incompatible analyzer with
+      stricter entry, PE architecture, resource, PDB privacy, and real-consumer
+      validation. This is intentionally not a NoWarn suppression.
+    -->
+    <NoPackageAnalysis>true</NoPackageAnalysis>
+    <PackageVersion>0.1.0</PackageVersion>
+    <NuspecFile>LiquidGlass.WinUI3.nuspec</NuspecFile>
+    <NuspecBasePath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..'))</NuspecBasePath>
+    <NuspecProperties>packageVersion=$(PackageVersion);repositoryCommit=$(RepositoryCommit)</NuspecProperties>
+
+    <ComponentRoot>$(NuspecBasePath)</ComponentRoot>
+    <ComponentProjectRoot>$(ComponentRoot)\src\LiquidGlass.WinUI3</ComponentProjectRoot>
+    <BuildTfm>net8.0-windows10.0.22621.0</BuildTfm>
+    <NeutralRefRoot>$(ComponentProjectRoot)\obj\Release\$(BuildTfm)\ref</NeutralRefRoot>
+    <NeutralOutputRoot>$(ComponentProjectRoot)\bin\Release\$(BuildTfm)</NeutralOutputRoot>
+    <X64OutputRoot>$(ComponentProjectRoot)\bin\x64\Release\$(BuildTfm)\win-x64</X64OutputRoot>
+    <Arm64OutputRoot>$(ComponentProjectRoot)\bin\ARM64\Release\$(BuildTfm)\win-arm64</Arm64OutputRoot>
+  </PropertyGroup>
+
+  <Target Name="ValidateLiquidGlassPackageInputs" BeforeTargets="GenerateNuspec">
+    <Error Condition="'$(RepositoryCommit)' == ''"
+           Text="RepositoryCommit is required. Use scripts/Pack-NuGet.ps1." />
+    <Error Condition="!Exists('$(NeutralRefRoot)\LiquidGlass.WinUI3.dll')"
+           Text="Missing AnyCPU reference assembly. Run scripts/Pack-NuGet.ps1." />
+    <Error Condition="!Exists('$(NeutralOutputRoot)\LiquidGlass.WinUI3.xml')"
+           Text="Missing XML documentation. Run scripts/Pack-NuGet.ps1." />
+    <Error Condition="!Exists('$(X64OutputRoot)\LiquidGlass.WinUI3.dll')"
+           Text="Missing x64 implementation assembly. Run scripts/Pack-NuGet.ps1." />
+    <Error Condition="!Exists('$(X64OutputRoot)\LiquidGlass.WinUI3.pdb')"
+           Text="Missing x64 portable PDB. Run scripts/Pack-NuGet.ps1." />
+    <Error Condition="!Exists('$(Arm64OutputRoot)\LiquidGlass.WinUI3.dll')"
+           Text="Missing ARM64 implementation assembly. Run scripts/Pack-NuGet.ps1." />
+    <Error Condition="!Exists('$(Arm64OutputRoot)\LiquidGlass.WinUI3.pdb')"
+           Text="Missing ARM64 portable PDB. Run scripts/Pack-NuGet.ps1." />
+    <Error Condition="!Exists('$(X64OutputRoot)\LiquidGlass.WinUI3.pri')"
+           Text="Missing WinUI PRI resource. Run scripts/Pack-NuGet.ps1." />
+    <Error Condition="!Exists('$(X64OutputRoot)\LiquidGlass.WinUI3\Themes\Generic.xbf')"
+           Text="Missing WinUI XBF resource. Run scripts/Pack-NuGet.ps1." />
+  </Target>
+</Project>

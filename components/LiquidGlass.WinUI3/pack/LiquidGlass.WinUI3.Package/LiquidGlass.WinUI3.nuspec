@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LiquidGlass.WinUI3</id>
+    <version>$packageVersion$</version>
+    <title>LiquidGlass.WinUI3</title>
+    <authors>JamesLinYJ</authors>
+    <copyright>Copyright © 2026 JamesLinYJ</copyright>
+    <description>Reusable Windows Composition liquid-glass surfaces with local backdrop blur and rounded optical styling for WinUI 3.</description>
+    <license type="expression">MIT</license>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/JamesLinYJ/CodexUsageCenter/tree/main/components/LiquidGlass.WinUI3</projectUrl>
+    <repository type="git"
+                url="https://github.com/JamesLinYJ/CodexUsageCenter"
+                commit="$repositoryCommit$" />
+    <tags>winui3 liquid-glass composition backdrop-blur windows11</tags>
+    <dependencies>
+      <group targetFramework="net8.0-windows10.0.22621">
+        <dependency id="Microsoft.Graphics.Win2D" version="1.4.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.WindowsAppSDK" version="2.3.1" exclude="Build,Analyzers" />
+        <dependency id="Vortice.D3DCompiler" version="3.8.3" exclude="Build,Analyzers" />
+        <dependency id="Vortice.Direct3D11" version="3.8.3" exclude="Build,Analyzers" />
+        <dependency id="Vortice.DXGI" version="3.8.3" exclude="Build,Analyzers" />
+        <dependency id="Vortice.WinUI" version="3.8.3" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="src\LiquidGlass.WinUI3\obj\Release\net8.0-windows10.0.22621.0\ref\LiquidGlass.WinUI3.dll"
+          target="ref\net8.0-windows10.0.22621" />
+    <file src="src\LiquidGlass.WinUI3\bin\Release\net8.0-windows10.0.22621.0\LiquidGlass.WinUI3.xml"
+          target="ref\net8.0-windows10.0.22621" />
+
+    <file src="src\LiquidGlass.WinUI3\bin\x64\Release\net8.0-windows10.0.22621.0\win-x64\LiquidGlass.WinUI3.dll"
+          target="runtimes\win-x64\lib\net8.0-windows10.0.22621" />
+    <file src="src\LiquidGlass.WinUI3\bin\x64\Release\net8.0-windows10.0.22621.0\win-x64\LiquidGlass.WinUI3.pdb"
+          target="runtimes\win-x64\lib\net8.0-windows10.0.22621" />
+    <file src="src\LiquidGlass.WinUI3\bin\ARM64\Release\net8.0-windows10.0.22621.0\win-arm64\LiquidGlass.WinUI3.dll"
+          target="runtimes\win-arm64\lib\net8.0-windows10.0.22621" />
+    <file src="src\LiquidGlass.WinUI3\bin\ARM64\Release\net8.0-windows10.0.22621.0\win-arm64\LiquidGlass.WinUI3.pdb"
+          target="runtimes\win-arm64\lib\net8.0-windows10.0.22621" />
+
+    <file src="buildTransitive\LiquidGlass.WinUI3.targets"
+          target="buildTransitive" />
+    <file src="src\LiquidGlass.WinUI3\bin\x64\Release\net8.0-windows10.0.22621.0\win-x64\LiquidGlass.WinUI3.pri"
+          target="buildTransitive\resources" />
+    <file src="src\LiquidGlass.WinUI3\bin\x64\Release\net8.0-windows10.0.22621.0\win-x64\LiquidGlass.WinUI3\Themes\Generic.xaml"
+          target="buildTransitive\resources\LiquidGlass.WinUI3\Themes" />
+    <file src="src\LiquidGlass.WinUI3\bin\x64\Release\net8.0-windows10.0.22621.0\win-x64\LiquidGlass.WinUI3\Themes\Generic.xbf"
+          target="buildTransitive\resources\LiquidGlass.WinUI3\Themes" />
+
+    <file src="README.md" />
+    <file src="README.zh-CN.md" />
+    <file src="LICENSE" />
+    <file src="THIRD-PARTY-NOTICES.md" />
+  </files>
+</package>

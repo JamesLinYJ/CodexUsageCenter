@@ -1,3 +1,17 @@
+// +-------------------------------------------------------------------------
+//
+//   CodexUsageCenter - 应用设置与液体玻璃偏好契约
+//
+//   文件:       CodexUsageCenter.Domain/Settings.cs
+//
+//   日期:       2026年07月29日
+//   环境:       Microsoft Windows NT 10.0.29634.0 x64；.NET SDK 10.0.202；MSBuild 18.3.3.18118；Visual Studio Build Tools 18.5.0；Windows App SDK 2.3.1
+//   作者:       JamesLinYJ
+//   协助:       Codex：GPT-5.6 Sol
+// --------------------------------------------------------------------------
+
+// 模块职责：定义跨层持久化设置契约；领域层只保存平台无关偏好，由 UI 映射到 WinUI 组件类型。
+
 namespace CodexUsageCenter.Domain;
 
 public enum ExchangeRateMode
@@ -13,6 +27,21 @@ public enum AppThemeMode
     Dark
 }
 
+public enum LiquidGlassQualityMode
+{
+    Auto = 0,
+    High = 1,
+    EnergySaver = 2
+}
+
+public sealed record LiquidGlassPreferences(
+    LiquidGlassQualityMode Quality = LiquidGlassQualityMode.Auto,
+    int MaximumFrameRate = 60)
+{
+    public static LiquidGlassPreferences Default { get; } =
+        new(LiquidGlassQualityMode.Auto, 60);
+}
+
 public sealed record AppSettings(
     string CodexDataPath,
     string DisplayCurrency,
@@ -20,8 +49,12 @@ public sealed record AppSettings(
     decimal ManualUsdRate,
     AppThemeMode ThemeMode,
     double GlassOpacity,
-    bool AutoSync)
+    bool AutoSync,
+    LiquidGlassPreferences? LiquidGlass = null)
 {
+    public LiquidGlassPreferences GetEffectiveLiquidGlass() =>
+        LiquidGlass ?? LiquidGlassPreferences.Default;
+
     public static AppSettings CreateDefault(string codexDataPath) =>
         new(
             codexDataPath,
@@ -30,7 +63,8 @@ public sealed record AppSettings(
             1m,
             AppThemeMode.System,
             0.42d,
-            true);
+            true,
+            LiquidGlassPreferences.Default);
 }
 
 public sealed record ExchangeRateSnapshot(

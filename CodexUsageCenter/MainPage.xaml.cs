@@ -94,11 +94,12 @@ public sealed partial class MainPage : Page
 
     private void Navigation_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not RadioButton { Tag: string destination })
+        if (sender is not RadioButton { Tag: string destination } navigationButton)
         {
             return;
         }
 
+        Grid.SetColumn(NavigationLens, Grid.GetColumn(navigationButton));
         Type pageType = destination switch
         {
             "Requests" => typeof(RequestStatsPage),

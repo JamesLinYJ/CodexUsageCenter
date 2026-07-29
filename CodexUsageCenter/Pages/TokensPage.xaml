@@ -298,7 +298,8 @@
                                 AutomationProperties.HelpText="选择自定义日期范围的开始日期"
                                 AutomationProperties.Name="自定义开始日期"
                                 SelectedDate="{x:Bind ViewModel.CustomStartDate, Mode=TwoWay}"
-                                IsEnabled="{x:Bind ViewModel.IsCustomDateRange, Mode=OneWay}" />
+                                IsEnabled="{x:Bind ViewModel.IsCustomDateRange, Mode=OneWay}"
+                                Style="{StaticResource GlassDatePickerStyle}" />
                         </StackPanel>
 
                         <StackPanel
@@ -313,7 +314,8 @@
                                 AutomationProperties.HelpText="选择自定义日期范围的结束日期"
                                 AutomationProperties.Name="自定义结束日期"
                                 SelectedDate="{x:Bind ViewModel.CustomEndDate, Mode=TwoWay}"
-                                IsEnabled="{x:Bind ViewModel.IsCustomDateRange, Mode=OneWay}" />
+                                IsEnabled="{x:Bind ViewModel.IsCustomDateRange, Mode=OneWay}"
+                                Style="{StaticResource GlassDatePickerStyle}" />
                         </StackPanel>
 
                         <InfoBar

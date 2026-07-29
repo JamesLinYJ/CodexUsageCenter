@@ -1,0 +1,146 @@
+#nullable enable
+~LiquidGlass.WinUI3.LiquidGlass_WinUI3_XamlTypeInfo.XamlMetaDataProvider.GetXamlType(string fullName) -> Microsoft.UI.Xaml.Markup.IXamlType
+~LiquidGlass.WinUI3.LiquidGlass_WinUI3_XamlTypeInfo.XamlMetaDataProvider.GetXamlType(System.Type type) -> Microsoft.UI.Xaml.Markup.IXamlType
+~LiquidGlass.WinUI3.LiquidGlass_WinUI3_XamlTypeInfo.XamlMetaDataProvider.GetXmlnsDefinitions() -> Microsoft.UI.Xaml.Markup.XmlnsDefinition[]
+LiquidGlass.WinUI3.LiquidGlass
+LiquidGlass.WinUI3.LiquidGlass_WinUI3_XamlTypeInfo.XamlMetaDataProvider
+LiquidGlass.WinUI3.LiquidGlass_WinUI3_XamlTypeInfo.XamlMetaDataProvider.XamlMetaDataProvider() -> void
+LiquidGlass.WinUI3.LiquidGlassBackdropPresets
+LiquidGlass.WinUI3.LiquidGlassCaptureState
+LiquidGlass.WinUI3.LiquidGlassCaptureState.Active = 2 -> LiquidGlass.WinUI3.LiquidGlassCaptureState
+LiquidGlass.WinUI3.LiquidGlassCaptureState.Detached = 0 -> LiquidGlass.WinUI3.LiquidGlassCaptureState
+LiquidGlass.WinUI3.LiquidGlassCaptureState.Disposed = 5 -> LiquidGlass.WinUI3.LiquidGlassCaptureState
+LiquidGlass.WinUI3.LiquidGlassCaptureState.Faulted = 4 -> LiquidGlass.WinUI3.LiquidGlassCaptureState
+LiquidGlass.WinUI3.LiquidGlassCaptureState.Starting = 1 -> LiquidGlass.WinUI3.LiquidGlassCaptureState
+LiquidGlass.WinUI3.LiquidGlassCaptureState.Unavailable = 3 -> LiquidGlass.WinUI3.LiquidGlassCaptureState
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus
+LiquidGlass.WinUI3.LiquidGlassDiagnosticEvent
+LiquidGlass.WinUI3.LiquidGlassDiagnosticEvent.Area.get -> string!
+LiquidGlass.WinUI3.LiquidGlassDiagnosticEvent.ErrorCode.get -> int?
+LiquidGlass.WinUI3.LiquidGlassDiagnosticEvent.ExceptionType.get -> string?
+LiquidGlass.WinUI3.LiquidGlassDiagnosticEvent.Level.get -> LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel
+LiquidGlass.WinUI3.LiquidGlassDiagnosticEvent.Message.get -> string!
+LiquidGlass.WinUI3.LiquidGlassDiagnosticEvent.Timestamp.get -> System.DateTimeOffset
+LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel
+LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel.Error = 1 -> LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel
+LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel.Information = 2 -> LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel
+LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel.Off = 0 -> LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.<Clone>$() -> LiquidGlass.WinUI3.LiquidGlassCaptureStatus!
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.AdapterName.get -> string!
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.AdapterName.init -> void
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.Deconstruct(out LiquidGlass.WinUI3.LiquidGlassCaptureState State, out string! AdapterName, out string! DisplayName, out double FramesPerSecond, out bool IsHdr, out string? Message) -> void
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.DisplayName.get -> string!
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.DisplayName.init -> void
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.Equals(LiquidGlass.WinUI3.LiquidGlassCaptureStatus? other) -> bool
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.FramesPerSecond.get -> double
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.FramesPerSecond.init -> void
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.IsHdr.get -> bool
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.IsHdr.init -> void
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.LiquidGlassCaptureStatus(LiquidGlass.WinUI3.LiquidGlassCaptureState State, string! AdapterName, string! DisplayName, double FramesPerSecond, bool IsHdr, string? Message) -> void
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.Message.get -> string?
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.Message.init -> void
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.State.get -> LiquidGlass.WinUI3.LiquidGlassCaptureState
+LiquidGlass.WinUI3.LiquidGlassCaptureStatus.State.init -> void
+LiquidGlass.WinUI3.LiquidGlassDiagnostics
+LiquidGlass.WinUI3.LiquidGlassHost
+LiquidGlass.WinUI3.LiquidGlassHost.AttachAsync(Microsoft.UI.Xaml.Window! window) -> System.Threading.Tasks.Task!
+LiquidGlass.WinUI3.LiquidGlassHost.CaptureStatus.get -> LiquidGlass.WinUI3.LiquidGlassCaptureStatus!
+LiquidGlass.WinUI3.LiquidGlassHost.CaptureStatusChanged -> System.EventHandler<LiquidGlass.WinUI3.LiquidGlassCaptureStatus!>?
+LiquidGlass.WinUI3.LiquidGlassHost.DisposeAsync() -> System.Threading.Tasks.ValueTask
+LiquidGlass.WinUI3.LiquidGlassHost.LiquidGlassHost() -> void
+LiquidGlass.WinUI3.LiquidGlassHost.Options.get -> LiquidGlass.WinUI3.LiquidGlassOptions!
+LiquidGlass.WinUI3.LiquidGlassHost.Options.set -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial
+LiquidGlass.WinUI3.LiquidGlassMaterial.<Clone>$() -> LiquidGlass.WinUI3.LiquidGlassMaterial!
+LiquidGlass.WinUI3.LiquidGlassMaterial.BlurRadius.get -> double
+LiquidGlass.WinUI3.LiquidGlassMaterial.BlurRadius.init -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial.ChromaticAberration.get -> double
+LiquidGlass.WinUI3.LiquidGlassMaterial.ChromaticAberration.init -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial.DepthEffect.get -> bool
+LiquidGlass.WinUI3.LiquidGlassMaterial.DepthEffect.init -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial.Equals(LiquidGlass.WinUI3.LiquidGlassMaterial? other) -> bool
+LiquidGlass.WinUI3.LiquidGlassMaterial.HighlightOpacity.get -> double
+LiquidGlass.WinUI3.LiquidGlassMaterial.HighlightOpacity.init -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial.LiquidGlassMaterial() -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial.RefractionAmount.get -> double
+LiquidGlass.WinUI3.LiquidGlassMaterial.RefractionAmount.init -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial.RefractionHeight.get -> double
+LiquidGlass.WinUI3.LiquidGlassMaterial.RefractionHeight.init -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial.ShadowOpacity.get -> double
+LiquidGlass.WinUI3.LiquidGlassMaterial.ShadowOpacity.init -> void
+LiquidGlass.WinUI3.LiquidGlassMaterial.TintOpacity.get -> double
+LiquidGlass.WinUI3.LiquidGlassMaterial.TintOpacity.init -> void
+LiquidGlass.WinUI3.LiquidGlassOptions
+LiquidGlass.WinUI3.LiquidGlassOptions.<Clone>$() -> LiquidGlass.WinUI3.LiquidGlassOptions!
+LiquidGlass.WinUI3.LiquidGlassOptions.BackdropTintColor.get -> Windows.UI.Color
+LiquidGlass.WinUI3.LiquidGlassOptions.BackdropTintColor.init -> void
+LiquidGlass.WinUI3.LiquidGlassOptions.BackdropTintOpacity.get -> double
+LiquidGlass.WinUI3.LiquidGlassOptions.BackdropTintOpacity.init -> void
+LiquidGlass.WinUI3.LiquidGlassOptions.Equals(LiquidGlass.WinUI3.LiquidGlassOptions? other) -> bool
+LiquidGlass.WinUI3.LiquidGlassOptions.LiquidGlassOptions() -> void
+LiquidGlass.WinUI3.LiquidGlassOptions.MaximumFrameRate.get -> int
+LiquidGlass.WinUI3.LiquidGlassOptions.MaximumFrameRate.init -> void
+LiquidGlass.WinUI3.LiquidGlassOptions.Quality.get -> LiquidGlass.WinUI3.LiquidGlassQuality
+LiquidGlass.WinUI3.LiquidGlassOptions.Quality.init -> void
+LiquidGlass.WinUI3.LiquidGlassPreset
+LiquidGlass.WinUI3.LiquidGlassPreset.Card = 0 -> LiquidGlass.WinUI3.LiquidGlassPreset
+LiquidGlass.WinUI3.LiquidGlassPreset.Dense = 1 -> LiquidGlass.WinUI3.LiquidGlassPreset
+LiquidGlass.WinUI3.LiquidGlassPreset.Pill = 2 -> LiquidGlass.WinUI3.LiquidGlassPreset
+LiquidGlass.WinUI3.LiquidGlassPresets
+LiquidGlass.WinUI3.LiquidGlassQuality
+LiquidGlass.WinUI3.LiquidGlassQuality.Auto = 0 -> LiquidGlass.WinUI3.LiquidGlassQuality
+LiquidGlass.WinUI3.LiquidGlassQuality.EnergySaver = 2 -> LiquidGlass.WinUI3.LiquidGlassQuality
+LiquidGlass.WinUI3.LiquidGlassQuality.High = 1 -> LiquidGlass.WinUI3.LiquidGlassQuality
+LiquidGlass.WinUI3.LiquidGlassSurface
+LiquidGlass.WinUI3.LiquidGlassSurface.IsInteractive.get -> bool
+LiquidGlass.WinUI3.LiquidGlassSurface.IsInteractive.set -> void
+LiquidGlass.WinUI3.LiquidGlassSurface.LiquidGlassSurface() -> void
+LiquidGlass.WinUI3.LiquidGlassSurface.Material.get -> LiquidGlass.WinUI3.LiquidGlassMaterial?
+LiquidGlass.WinUI3.LiquidGlassSurface.Material.set -> void
+LiquidGlass.WinUI3.LiquidGlassSurface.Preset.get -> LiquidGlass.WinUI3.LiquidGlassPreset
+LiquidGlass.WinUI3.LiquidGlassSurface.Preset.set -> void
+override LiquidGlass.WinUI3.LiquidGlassCaptureStatus.Equals(object? obj) -> bool
+override LiquidGlass.WinUI3.LiquidGlassCaptureStatus.GetHashCode() -> int
+override LiquidGlass.WinUI3.LiquidGlassCaptureStatus.ToString() -> string!
+override LiquidGlass.WinUI3.LiquidGlassMaterial.Equals(object? obj) -> bool
+override LiquidGlass.WinUI3.LiquidGlassMaterial.GetHashCode() -> int
+override LiquidGlass.WinUI3.LiquidGlassMaterial.ToString() -> string!
+override LiquidGlass.WinUI3.LiquidGlassOptions.Equals(object? obj) -> bool
+override LiquidGlass.WinUI3.LiquidGlassOptions.GetHashCode() -> int
+override LiquidGlass.WinUI3.LiquidGlassOptions.ToString() -> string!
+static LiquidGlass.WinUI3.LiquidGlass.GetCornerRadius(Microsoft.UI.Xaml.DependencyObject! element) -> Microsoft.UI.Xaml.CornerRadius
+static LiquidGlass.WinUI3.LiquidGlass.GetIsEnabled(Microsoft.UI.Xaml.DependencyObject! element) -> bool
+static LiquidGlass.WinUI3.LiquidGlass.GetIsInteractive(Microsoft.UI.Xaml.DependencyObject! element) -> bool
+static LiquidGlass.WinUI3.LiquidGlass.GetMaterial(Microsoft.UI.Xaml.DependencyObject! element) -> LiquidGlass.WinUI3.LiquidGlassMaterial?
+static LiquidGlass.WinUI3.LiquidGlass.GetPreset(Microsoft.UI.Xaml.DependencyObject! element) -> LiquidGlass.WinUI3.LiquidGlassPreset
+static LiquidGlass.WinUI3.LiquidGlass.SetCornerRadius(Microsoft.UI.Xaml.DependencyObject! element, Microsoft.UI.Xaml.CornerRadius value) -> void
+static LiquidGlass.WinUI3.LiquidGlass.SetIsEnabled(Microsoft.UI.Xaml.DependencyObject! element, bool value) -> void
+static LiquidGlass.WinUI3.LiquidGlass.SetIsInteractive(Microsoft.UI.Xaml.DependencyObject! element, bool value) -> void
+static LiquidGlass.WinUI3.LiquidGlass.SetMaterial(Microsoft.UI.Xaml.DependencyObject! element, LiquidGlass.WinUI3.LiquidGlassMaterial? value) -> void
+static LiquidGlass.WinUI3.LiquidGlass.SetPreset(Microsoft.UI.Xaml.DependencyObject! element, LiquidGlass.WinUI3.LiquidGlassPreset value) -> void
+static LiquidGlass.WinUI3.LiquidGlassBackdropPresets.Balanced.get -> LiquidGlass.WinUI3.LiquidGlassOptions!
+static LiquidGlass.WinUI3.LiquidGlassBackdropPresets.Clear.get -> LiquidGlass.WinUI3.LiquidGlassOptions!
+static LiquidGlass.WinUI3.LiquidGlassBackdropPresets.Immersive.get -> LiquidGlass.WinUI3.LiquidGlassOptions!
+static LiquidGlass.WinUI3.LiquidGlassCaptureStatus.Detached.get -> LiquidGlass.WinUI3.LiquidGlassCaptureStatus!
+static LiquidGlass.WinUI3.LiquidGlassCaptureStatus.operator !=(LiquidGlass.WinUI3.LiquidGlassCaptureStatus? left, LiquidGlass.WinUI3.LiquidGlassCaptureStatus? right) -> bool
+static LiquidGlass.WinUI3.LiquidGlassCaptureStatus.operator ==(LiquidGlass.WinUI3.LiquidGlassCaptureStatus? left, LiquidGlass.WinUI3.LiquidGlassCaptureStatus? right) -> bool
+static LiquidGlass.WinUI3.LiquidGlassDiagnostics.Configure(LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel level, System.Action<LiquidGlass.WinUI3.LiquidGlassDiagnosticEvent!>! sink) -> void
+static LiquidGlass.WinUI3.LiquidGlassDiagnostics.Disable() -> void
+static LiquidGlass.WinUI3.LiquidGlassDiagnostics.Level.get -> LiquidGlass.WinUI3.LiquidGlassDiagnosticLevel
+static LiquidGlass.WinUI3.LiquidGlassMaterial.operator !=(LiquidGlass.WinUI3.LiquidGlassMaterial? left, LiquidGlass.WinUI3.LiquidGlassMaterial? right) -> bool
+static LiquidGlass.WinUI3.LiquidGlassMaterial.operator ==(LiquidGlass.WinUI3.LiquidGlassMaterial? left, LiquidGlass.WinUI3.LiquidGlassMaterial? right) -> bool
+static LiquidGlass.WinUI3.LiquidGlassOptions.operator !=(LiquidGlass.WinUI3.LiquidGlassOptions? left, LiquidGlass.WinUI3.LiquidGlassOptions? right) -> bool
+static LiquidGlass.WinUI3.LiquidGlassOptions.operator ==(LiquidGlass.WinUI3.LiquidGlassOptions? left, LiquidGlass.WinUI3.LiquidGlassOptions? right) -> bool
+static LiquidGlass.WinUI3.LiquidGlassPresets.Card.get -> LiquidGlass.WinUI3.LiquidGlassMaterial!
+static LiquidGlass.WinUI3.LiquidGlassPresets.Dense.get -> LiquidGlass.WinUI3.LiquidGlassMaterial!
+static LiquidGlass.WinUI3.LiquidGlassPresets.Get(LiquidGlass.WinUI3.LiquidGlassPreset preset) -> LiquidGlass.WinUI3.LiquidGlassMaterial!
+static LiquidGlass.WinUI3.LiquidGlassPresets.Pill.get -> LiquidGlass.WinUI3.LiquidGlassMaterial!
+static readonly LiquidGlass.WinUI3.LiquidGlass.CornerRadiusProperty -> Microsoft.UI.Xaml.DependencyProperty!
+static readonly LiquidGlass.WinUI3.LiquidGlass.IsEnabledProperty -> Microsoft.UI.Xaml.DependencyProperty!
+static readonly LiquidGlass.WinUI3.LiquidGlass.IsInteractiveProperty -> Microsoft.UI.Xaml.DependencyProperty!
+static readonly LiquidGlass.WinUI3.LiquidGlass.MaterialProperty -> Microsoft.UI.Xaml.DependencyProperty!
+static readonly LiquidGlass.WinUI3.LiquidGlass.PresetProperty -> Microsoft.UI.Xaml.DependencyProperty!
+static readonly LiquidGlass.WinUI3.LiquidGlassHost.OptionsProperty -> Microsoft.UI.Xaml.DependencyProperty!
+static readonly LiquidGlass.WinUI3.LiquidGlassSurface.IsInteractiveProperty -> Microsoft.UI.Xaml.DependencyProperty!
+static readonly LiquidGlass.WinUI3.LiquidGlassSurface.MaterialProperty -> Microsoft.UI.Xaml.DependencyProperty!
+static readonly LiquidGlass.WinUI3.LiquidGlassSurface.PresetProperty -> Microsoft.UI.Xaml.DependencyProperty!

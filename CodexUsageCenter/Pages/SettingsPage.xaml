@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lg="using:LiquidGlass.WinUI3"
     xmlns:local="using:CodexUsageCenter.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:CodexUsageCenter.ViewModels"
@@ -96,8 +97,13 @@
                                     Grid.Column="1"
                                     Padding="11,6"
                                     VerticalAlignment="Center"
-                                    Background="{ThemeResource GlassHoverBrush}"
-                                    CornerRadius="12">
+                                    Background="{ThemeResource GlassSurfaceBackgroundBrush}"
+                                    BorderBrush="{ThemeResource GlassSurfaceBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    lg:LiquidGlass.CornerRadius="12"
+                                    lg:LiquidGlass.IsEnabled="True"
+                                    lg:LiquidGlass.Preset="Pill">
                                     <StackPanel Orientation="Horizontal" Spacing="7">
                                         <FontIcon
                                             FontSize="13"
@@ -451,6 +457,14 @@
                                     SelectedItem="{x:Bind ViewModel.SelectedTheme, Mode=TwoWay}"
                                     Style="{StaticResource GlassComboBoxStyle}" />
 
+                                <ComboBox
+                                    AutomationProperties.HelpText="选择实时玻璃的质量与节能策略"
+                                    AutomationProperties.Name="液体玻璃质量"
+                                    Header="液体玻璃质量"
+                                    ItemsSource="{x:Bind ViewModel.AvailableGlassQualities}"
+                                    SelectedItem="{x:Bind ViewModel.SelectedGlassQuality, Mode=TwoWay}"
+                                    Style="{StaticResource GlassComboBoxStyle}" />
+
                                 <StackPanel Spacing="8">
                                     <Grid>
                                         <TextBlock Style="{StaticResource SettingsLabelStyle}" Text="玻璃遮罩强度" />
@@ -470,6 +484,42 @@
                                     <TextBlock
                                         Style="{StaticResource SettingsHintStyle}"
                                         Text="调低后桌面背景更明显；内容密集区域仍会保留可读性遮罩。" />
+                                </StackPanel>
+
+                                <StackPanel Spacing="8">
+                                    <Grid>
+                                        <TextBlock
+                                            Style="{StaticResource SettingsLabelStyle}"
+                                            Text="交互刷新上限" />
+                                        <TextBlock
+                                            HorizontalAlignment="Right"
+                                            Style="{StaticResource SettingsHintStyle}"
+                                            Text="{x:Bind ViewModel.MaximumGlassFrameRateText, Mode=OneWay}" />
+                                    </Grid>
+                                    <Slider
+                                        AutomationProperties.HelpText="限制指针光泽与布局变化的最高刷新频率"
+                                        AutomationProperties.Name="液体玻璃交互刷新上限"
+                                        Maximum="120"
+                                        Minimum="15"
+                                        SmallChange="5"
+                                        StepFrequency="5"
+                                        Value="{x:Bind ViewModel.MaximumGlassFrameRate, Mode=TwoWay}" />
+                                </StackPanel>
+
+                                <Border
+                                    Height="1"
+                                    Background="{ThemeResource ChartGridBrush}" />
+
+                                <StackPanel
+                                    AutomationProperties.LiveSetting="Polite"
+                                    AutomationProperties.Name="液体玻璃实时状态"
+                                    Spacing="4">
+                                    <TextBlock
+                                        Style="{StaticResource SettingsLabelStyle}"
+                                        Text="{x:Bind ViewModel.GlassRendererState, Mode=OneWay}" />
+                                    <TextBlock
+                                        Style="{StaticResource SettingsHintStyle}"
+                                        Text="{x:Bind ViewModel.GlassRendererDetail, Mode=OneWay}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>

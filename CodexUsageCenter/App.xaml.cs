@@ -1,10 +1,12 @@
 using CodexUsageCenter.Application;
+using CodexUsageCenter.Domain;
 using CodexUsageCenter.Infrastructure.ExchangeRates;
 using CodexUsageCenter.Infrastructure.Importing;
 using CodexUsageCenter.Infrastructure.Persistence;
 using CodexUsageCenter.Infrastructure.Pricing;
 using CodexUsageCenter.Infrastructure.Settings;
 using CodexUsageCenter.ViewModels;
+using LiquidGlass.WinUI3;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.UI.Xaml;
@@ -19,6 +21,7 @@ public partial class App : Microsoft.UI.Xaml.Application
     private static App? _current;
 
     private readonly CancellationTokenSource _lifetimeCancellation = new();
+    private readonly object _diagnosticGate = new();
     private readonly IHost _host;
     private readonly string _localDataPath;
     private Window? _window;
@@ -32,6 +35,12 @@ public partial class App : Microsoft.UI.Xaml.Application
         _current = this;
         _localDataPath = ResolveLocalDataPath();
         Directory.CreateDirectory(_localDataPath);
+        UnhandledException += OnXamlUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException +=
+            OnDomainUnhandledException;
+        LiquidGlassDiagnostics.Configure(
+            LiquidGlassDiagnosticLevel.Information,
+            OnLiquidGlassDiagnostic);
         _host = BuildHost(_localDataPath);
     }
 
@@ -48,13 +57,30 @@ public partial class App : Microsoft.UI.Xaml.Application
 
     public static void ApplyWindowAppearance(
         ElementTheme theme,
-        double glassIntensity)
+        double glassIntensity,
+        LiquidGlassPreferences? liquidGlassPreferences = null)
     {
         if (_current?._window is MainWindow window)
         {
-            window.ApplyAppearance(theme, glassIntensity);
+            window.ApplyAppearance(
+                theme,
+                glassIntensity,
+                liquidGlassPreferences);
         }
     }
+
+    internal static MainWindow? GetMainWindow() =>
+        _current?._window as MainWindow;
+
+    internal static void WriteLifecycleDiagnostic(
+        string area,
+        string message) =>
+        _current?.AppendDiagnostic(
+            area,
+            "Lifecycle",
+            null,
+            message,
+            null);
 
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
@@ -235,6 +261,10 @@ public partial class App : Microsoft.UI.Xaml.Application
         }
         finally
         {
+            LiquidGlassDiagnostics.Disable();
+            UnhandledException -= OnXamlUnhandledException;
+            AppDomain.CurrentDomain.UnhandledException -=
+                OnDomainUnhandledException;
             if (_host is IAsyncDisposable asyncHost)
             {
                 await asyncHost.DisposeAsync();
@@ -251,15 +281,97 @@ public partial class App : Microsoft.UI.Xaml.Application
     {
         try
         {
-            var message =
-                $"{DateTimeOffset.UtcNow:O} {error.GetType().Name}: {error.Message}{Environment.NewLine}";
-            await File.AppendAllTextAsync(
-                Path.Combine(_localDataPath, "diagnostics.log"),
-                message);
+            await Task.Run(
+                () => AppendDiagnostic(
+                    "App.Background",
+                    error.GetType().Name,
+                    error.HResult,
+                    error.Message,
+                    error.StackTrace));
         }
         catch
         {
             // Diagnostics must never prevent the application from opening or closing.
+        }
+    }
+
+    private void OnXamlUnhandledException(
+        object sender,
+        Microsoft.UI.Xaml.UnhandledExceptionEventArgs args)
+    {
+        Exception error = args.Exception;
+        AppendDiagnostic(
+            "App.XamlUnhandledException",
+            error.GetType().Name,
+            error.HResult,
+            error.Message,
+            error.StackTrace);
+    }
+
+    private void OnDomainUnhandledException(
+        object sender,
+        System.UnhandledExceptionEventArgs args)
+    {
+        if (args.ExceptionObject is Exception error)
+        {
+            AppendDiagnostic(
+                "App.DomainUnhandledException",
+                error.GetType().Name,
+                error.HResult,
+                error.Message,
+                error.StackTrace);
+            return;
+        }
+
+        AppendDiagnostic(
+            "App.DomainUnhandledException",
+            args.ExceptionObject.GetType().Name,
+            null,
+            "A non-Exception object escaped the application domain.",
+            null);
+    }
+
+    private void OnLiquidGlassDiagnostic(
+        LiquidGlassDiagnosticEvent diagnostic)
+    {
+        AppendDiagnostic(
+            $"LiquidGlass.{diagnostic.Area}",
+            diagnostic.ExceptionType ??
+                diagnostic.Level.ToString(),
+            diagnostic.ErrorCode,
+            diagnostic.Message,
+            null);
+    }
+
+    private void AppendDiagnostic(
+        string area,
+        string eventType,
+        int? errorCode,
+        string message,
+        string? stackTrace)
+    {
+        try
+        {
+            string line =
+                $"{DateTimeOffset.UtcNow:O} [{area}] {eventType}" +
+                (errorCode is null
+                    ? string.Empty
+                    : $" (0x{errorCode.Value:X8})") +
+                $": {message.ReplaceLineEndings(" ")}" +
+                (string.IsNullOrWhiteSpace(stackTrace)
+                    ? string.Empty
+                    : $" | {stackTrace.ReplaceLineEndings(" ")}") +
+                Environment.NewLine;
+            lock (_diagnosticGate)
+            {
+                File.AppendAllText(
+                    Path.Combine(_localDataPath, "diagnostics.log"),
+                    line);
+            }
+        }
+        catch
+        {
+            // Diagnostics must never alter application behavior.
         }
     }
 

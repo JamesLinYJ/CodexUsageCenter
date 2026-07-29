@@ -1,6 +1,6 @@
 using CodexUsageCenter.ViewModels;
-using CodexUsageCenter.Helpers;
-using System.ComponentModel;
+using CodexUsageCenter.Domain;
+using LiquidGlass.WinUI3;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.Storage.Pickers;
@@ -10,6 +10,7 @@ namespace CodexUsageCenter.Pages;
 public sealed partial class SettingsPage : Page
 {
     private bool _initialized;
+    private MainWindow? _statusWindow;
 
     public SettingsPage()
     {
@@ -17,15 +18,19 @@ public sealed partial class SettingsPage : Page
         InitializeComponent();
 
         Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
         SizeChanged += OnSizeChanged;
         ViewModel.ThemeChangeRequested += OnThemeChangeRequested;
-        ViewModel.PropertyChanged += OnViewModelPropertyChanged;
+        ViewModel.GlassPreferencesChangeRequested +=
+            OnGlassPreferencesChangeRequested;
     }
 
     public SettingsViewModel ViewModel { get; }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
+        SubscribeToGlassStatus();
+        ViewModel.SetCompactLayout(ActualWidth < 900);
         if (_initialized)
         {
             return;
@@ -34,8 +39,11 @@ public sealed partial class SettingsPage : Page
         _initialized = true;
         await ViewModel.InitializeAsync();
         ApplyTheme(ViewModel.SelectedTheme);
-        ApplyGlassOpacity(ViewModel.GlassOpacity);
-        ViewModel.SetCompactLayout(ActualWidth < 900);
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        UnsubscribeFromGlassStatus();
     }
 
     private void OnSizeChanged(object sender, SizeChangedEventArgs e)
@@ -102,14 +110,12 @@ public sealed partial class SettingsPage : Page
         ApplyTheme(theme);
     }
 
-    private void OnViewModelPropertyChanged(
+    private void OnGlassPreferencesChangeRequested(
         object? sender,
-        PropertyChangedEventArgs e)
+        EventArgs e)
     {
-        if (e.PropertyName == nameof(SettingsViewModel.GlassOpacity))
-        {
-            ApplyGlassOpacity(ViewModel.GlassOpacity);
-        }
+        ApplyWindowAppearance(
+            ResolveTheme(ViewModel.SelectedTheme));
     }
 
     private void ApplyTheme(string theme)
@@ -119,24 +125,133 @@ public sealed partial class SettingsPage : Page
             return;
         }
 
-        root.RequestedTheme = theme switch
-        {
-            SettingsViewModel.LightTheme => ElementTheme.Light,
-            SettingsViewModel.DarkTheme => ElementTheme.Dark,
-            _ => ElementTheme.Default
-        };
-        App.ApplyWindowAppearance(root.RequestedTheme, ViewModel.GlassOpacity);
+        root.RequestedTheme = ResolveTheme(theme);
+        ApplyWindowAppearance(root.RequestedTheme);
     }
 
-    private void ApplyGlassOpacity(double opacity)
+    private void ApplyWindowAppearance(
+        ElementTheme theme)
     {
-        AppearanceHelper.ApplyGlassIntensity(opacity);
-        var theme = ViewModel.SelectedTheme switch
+        App.ApplyWindowAppearance(
+            theme,
+            ViewModel.GlassOpacity,
+            BuildLiquidGlassPreferences());
+    }
+
+    private static ElementTheme ResolveTheme(string theme) =>
+        theme switch
         {
             SettingsViewModel.LightTheme => ElementTheme.Light,
             SettingsViewModel.DarkTheme => ElementTheme.Dark,
             _ => ElementTheme.Default,
         };
-        App.ApplyWindowAppearance(theme, opacity);
+
+    private LiquidGlassPreferences BuildLiquidGlassPreferences()
+    {
+        LiquidGlassQualityMode quality =
+            ViewModel.SelectedGlassQuality switch
+            {
+                SettingsViewModel.HighGlassQuality =>
+                    LiquidGlassQualityMode.High,
+                SettingsViewModel.EnergySaverGlassQuality =>
+                    LiquidGlassQualityMode.EnergySaver,
+                _ => LiquidGlassQualityMode.Auto,
+            };
+        return new LiquidGlassPreferences(
+            quality,
+            Math.Clamp(
+                (int)Math.Round(ViewModel.MaximumGlassFrameRate),
+                15,
+                120));
+    }
+
+    private void SubscribeToGlassStatus()
+    {
+        MainWindow? window = App.GetMainWindow();
+        if (ReferenceEquals(_statusWindow, window))
+        {
+            if (window is not null)
+            {
+                ApplyGlassStatus(window.GlassCaptureStatus);
+            }
+
+            return;
+        }
+
+        UnsubscribeFromGlassStatus();
+        _statusWindow = window;
+        if (_statusWindow is null)
+        {
+            return;
+        }
+
+        _statusWindow.GlassCaptureStatusChanged +=
+            OnGlassCaptureStatusChanged;
+        ApplyGlassStatus(_statusWindow.GlassCaptureStatus);
+    }
+
+    private void UnsubscribeFromGlassStatus()
+    {
+        if (_statusWindow is null)
+        {
+            return;
+        }
+
+        _statusWindow.GlassCaptureStatusChanged -=
+            OnGlassCaptureStatusChanged;
+        _statusWindow = null;
+    }
+
+    private void OnGlassCaptureStatusChanged(
+        object? sender,
+        LiquidGlassCaptureStatus status)
+    {
+        ApplyGlassStatus(status);
+    }
+
+    private void ApplyGlassStatus(
+        LiquidGlassCaptureStatus status)
+    {
+        string state = status.State switch
+        {
+            LiquidGlassCaptureState.Starting => "正在启动",
+            LiquidGlassCaptureState.Active => "实时渲染中",
+            LiquidGlassCaptureState.Unavailable => "当前环境不可用",
+            LiquidGlassCaptureState.Faulted => "渲染异常",
+            LiquidGlassCaptureState.Disposed => "已停止",
+            _ => "尚未附加",
+        };
+
+        List<string> details = [];
+        if (!string.IsNullOrWhiteSpace(status.AdapterName))
+        {
+            details.Add(status.AdapterName);
+        }
+
+        if (!string.IsNullOrWhiteSpace(status.DisplayName))
+        {
+            details.Add(status.DisplayName);
+        }
+
+        if (status.FramesPerSecond > 0d)
+        {
+            details.Add($"{status.FramesPerSecond:0.#} FPS");
+        }
+
+        if (status.IsHdr)
+        {
+            details.Add("HDR");
+        }
+
+        if (!string.IsNullOrWhiteSpace(status.Message))
+        {
+            details.Add(status.Message);
+        }
+
+        ViewModel.UpdateLiquidGlassStatus(
+            state,
+            details.Count > 0
+                ? string.Join(" · ", details)
+                : "等待 Windows Composition 状态");
     }
 }

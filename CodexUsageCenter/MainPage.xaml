@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lg="using:LiquidGlass.WinUI3"
     xmlns:local="using:CodexUsageCenter"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Background="Transparent"
@@ -33,12 +34,15 @@
             Padding="10"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Bottom"
-            Background="{ThemeResource DockBrush}"
-            BorderBrush="{ThemeResource GlassBorderBrush}"
+            Background="{ThemeResource GlassSurfaceBackgroundBrush}"
+            BorderBrush="{ThemeResource GlassSurfaceBorderBrush}"
             BorderThickness="1.25"
             CornerRadius="28"
             MaxWidth="760"
-            Shadow="{ThemeResource SharedShadow}">
+            lg:LiquidGlass.CornerRadius="28"
+            lg:LiquidGlass.IsEnabled="True"
+            lg:LiquidGlass.IsInteractive="True"
+            lg:LiquidGlass.Preset="Pill">
             <Grid ColumnSpacing="6">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -46,6 +50,25 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
+
+                <Border
+                    x:Name="NavigationLens"
+                    Grid.Column="0"
+                    Margin="2"
+                    Background="{ThemeResource GlassSurfaceBackgroundBrush}"
+                    BorderBrush="{ThemeResource GlassSurfaceBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="20"
+                    IsHitTestVisible="False"
+                    lg:LiquidGlass.CornerRadius="20"
+                    lg:LiquidGlass.IsEnabled="True"
+                    lg:LiquidGlass.Preset="Pill">
+                    <Border.Transitions>
+                        <TransitionCollection>
+                            <RepositionThemeTransition />
+                        </TransitionCollection>
+                    </Border.Transitions>
+                </Border>
 
                 <RadioButton
                     x:Name="OverviewNav"

@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:CodexUsageCenter.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lg="using:LiquidGlass.WinUI3"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:CodexUsageCenter.ViewModels"
     Background="Transparent"
@@ -15,32 +16,18 @@
         <ResourceDictionary>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Default">
-                    <LinearGradientBrush x:Key="OverviewStrokeBrush" StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Offset="0" Color="#E9FFFFFF" />
-                        <GradientStop Offset="0.2" Color="#91FFFFFF" />
-                        <GradientStop Offset="0.43" Color="#596CE8FF" />
-                        <GradientStop Offset="0.68" Color="#67FFD1A5" />
-                        <GradientStop Offset="0.86" Color="#47D185FF" />
-                        <GradientStop Offset="1" Color="#A0FFFFFF" />
-                    </LinearGradientBrush>
-                    <SolidColorBrush x:Key="OverviewTextPrimaryBrush" Color="#FFF7FBFF" />
-                    <SolidColorBrush x:Key="OverviewTextSecondaryBrush" Color="#CDEAF4FC" />
-                    <SolidColorBrush x:Key="OverviewTextTertiaryBrush" Color="#9EDDEAF4" />
+                    <SolidColorBrush x:Key="OverviewStrokeBrush" Color="#8CFFFFFF" />
+                    <SolidColorBrush x:Key="OverviewTextPrimaryBrush" Color="#F5FFFFFF" />
+                    <SolidColorBrush x:Key="OverviewTextSecondaryBrush" Color="#D1FFFFFF" />
+                    <SolidColorBrush x:Key="OverviewTextTertiaryBrush" Color="#A8FFFFFF" />
                     <SolidColorBrush x:Key="OverviewDividerBrush" Color="#35FFFFFF" />
                     <SolidColorBrush x:Key="OverviewChipBrush" Color="#26FFFFFF" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Light">
-                    <LinearGradientBrush x:Key="OverviewStrokeBrush" StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Offset="0" Color="#FFFFFFFF" />
-                        <GradientStop Offset="0.2" Color="#D2FFFFFF" />
-                        <GradientStop Offset="0.43" Color="#8254B8EE" />
-                        <GradientStop Offset="0.68" Color="#8DF8B989" />
-                        <GradientStop Offset="0.86" Color="#728B6FE6" />
-                        <GradientStop Offset="1" Color="#EDFFFFFF" />
-                    </LinearGradientBrush>
-                    <SolidColorBrush x:Key="OverviewTextPrimaryBrush" Color="#F01B3850" />
-                    <SolidColorBrush x:Key="OverviewTextSecondaryBrush" Color="#C62A4A62" />
-                    <SolidColorBrush x:Key="OverviewTextTertiaryBrush" Color="#94355269" />
+                    <SolidColorBrush x:Key="OverviewStrokeBrush" Color="#B8FFFFFF" />
+                    <SolidColorBrush x:Key="OverviewTextPrimaryBrush" Color="#E5000000" />
+                    <SolidColorBrush x:Key="OverviewTextSecondaryBrush" Color="#B8000000" />
+                    <SolidColorBrush x:Key="OverviewTextTertiaryBrush" Color="#8F000000" />
                     <SolidColorBrush x:Key="OverviewDividerBrush" Color="#2F284A66" />
                     <SolidColorBrush x:Key="OverviewChipBrush" Color="#30FFFFFF" />
                 </ResourceDictionary>
@@ -55,15 +42,17 @@
             </ResourceDictionary.ThemeDictionaries>
 
             <Style x:Key="GlassCardStyle" TargetType="Border">
-                <Setter Property="Background" Value="{ThemeResource GlassCardBrush}" />
-                <Setter Property="BorderBrush" Value="{ThemeResource OverviewStrokeBrush}" />
+                <Setter Property="Background" Value="{ThemeResource GlassSurfaceBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource GlassSurfaceBorderBrush}" />
                 <Setter Property="BorderThickness" Value="1.25" />
                 <Setter Property="CornerRadius" Value="24" />
-                <Setter Property="Shadow" Value="{ThemeResource SharedShadow}" />
+                <Setter Property="lg:LiquidGlass.CornerRadius" Value="24" />
+                <Setter Property="lg:LiquidGlass.IsEnabled" Value="True" />
+                <Setter Property="lg:LiquidGlass.Preset" Value="Card" />
             </Style>
 
             <Style x:Key="DenseGlassCardStyle" TargetType="Border" BasedOn="{StaticResource GlassCardStyle}">
-                <Setter Property="Background" Value="{ThemeResource GlassCardDenseBrush}" />
+                <Setter Property="lg:LiquidGlass.Preset" Value="Dense" />
             </Style>
 
             <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
@@ -247,10 +236,13 @@
                             <Border
                                 Padding="9,4"
                                 VerticalAlignment="Center"
-                                Background="{ThemeResource OverviewChipBrush}"
-                                BorderBrush="{ThemeResource OverviewStrokeBrush}"
+                                Background="{ThemeResource GlassSurfaceBackgroundBrush}"
+                                BorderBrush="{ThemeResource GlassSurfaceBorderBrush}"
                                 BorderThickness="1"
-                                CornerRadius="9">
+                                CornerRadius="9"
+                                lg:LiquidGlass.CornerRadius="9"
+                                lg:LiquidGlass.IsEnabled="True"
+                                lg:LiquidGlass.Preset="Pill">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <Ellipse
                                         Width="7"
@@ -283,12 +275,14 @@
                             AutomationProperties.Name="选择统计日期范围"
                             DisplayMemberPath="Label"
                             ItemsSource="{x:Bind ViewModel.DateRanges}"
-                            SelectedItem="{x:Bind ViewModel.SelectedDateRange, Mode=TwoWay}" />
+                            SelectedItem="{x:Bind ViewModel.SelectedDateRange, Mode=TwoWay}"
+                            Style="{StaticResource GlassComboBoxStyle}" />
                         <Button
                             Width="42"
                             Height="42"
                             AutomationProperties.Name="刷新用量数据"
                             Command="{x:Bind ViewModel.RefreshCommand}"
+                            Style="{StaticResource GlassButtonStyle}"
                             ToolTipService.ToolTip="刷新">
                             <FontIcon FontSize="16" Glyph="&#xE72C;" />
                         </Button>
@@ -343,7 +337,8 @@
                             HorizontalAlignment="Center"
                             AutomationProperties.Name="重新扫描用量日志"
                             Command="{x:Bind ViewModel.RefreshCommand}"
-                            Content="重新扫描" />
+                            Content="重新扫描"
+                            Style="{StaticResource GlassButtonStyle}" />
                     </StackPanel>
                 </Border>
 
@@ -534,7 +529,8 @@
                                     AutomationProperties.Name="选择趋势聚合粒度"
                                     DisplayMemberPath="Label"
                                     ItemsSource="{x:Bind ViewModel.Resolutions}"
-                                    SelectedItem="{x:Bind ViewModel.SelectedResolution, Mode=TwoWay}" />
+                                    SelectedItem="{x:Bind ViewModel.SelectedResolution, Mode=TwoWay}"
+                                    Style="{StaticResource GlassComboBoxStyle}" />
                             </Grid>
                             <StackPanel Orientation="Horizontal" Spacing="22">
                                 <StackPanel Orientation="Horizontal" Spacing="7">

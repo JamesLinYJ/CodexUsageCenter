@@ -10,7 +10,7 @@
   <Identity
     Name="CB63F123-D7E5-496C-8457-A71C10C54C66"
     Publisher="CN=CodexUsageCenter"
-    Version="1.0.0.0" />
+    Version="1.1.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="CB63F123-D7E5-496C-8457-A71C10C54C66" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 

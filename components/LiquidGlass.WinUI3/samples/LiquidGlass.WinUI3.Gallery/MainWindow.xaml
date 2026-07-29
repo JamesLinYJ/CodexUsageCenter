@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="LiquidGlass.WinUI3.Gallery.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lg="using:LiquidGlass.WinUI3"
+    Title="LiquidGlass.WinUI3 Gallery">
+    <lg:LiquidGlassHost
+        x:Name="GlassHost"
+        Background="Transparent">
+        <lg:LiquidGlassHost.Resources>
+            <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="FontFamily" Value="Segoe UI Variable Text" />
+            </Style>
+            <Style TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            </Style>
+            <Style x:Key="GlassButtonStyle" TargetType="Button">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="CornerRadius" Value="18" />
+                <Setter Property="Padding" Value="16,10" />
+                <Setter Property="lg:LiquidGlass.IsEnabled" Value="True" />
+                <Setter Property="lg:LiquidGlass.Preset" Value="Pill" />
+                <Setter Property="lg:LiquidGlass.CornerRadius" Value="18" />
+                <Setter Property="lg:LiquidGlass.IsInteractive" Value="True" />
+            </Style>
+        </lg:LiquidGlassHost.Resources>
+        <Grid
+            x:Name="Root"
+            Background="Transparent">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TitleBar
+                x:Name="AppTitleBar"
+                Background="Transparent"
+                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                IsBackButtonVisible="False"
+                IsPaneToggleButtonVisible="False"
+                Subtitle="实时桌面 Gaussian Blur + 玻璃表面"
+                Title="LiquidGlass.WinUI3 Gallery" />
+
+            <Grid
+                Grid.Row="1"
+                Padding="28,22,28,28"
+                ColumnSpacing="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.45*" />
+                    <ColumnDefinition MinWidth="330" Width="0.75*" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="18">
+                        <StackPanel Spacing="4">
+                            <TextBlock
+                                FontFamily="Segoe UI Variable Display"
+                                FontSize="34"
+                                FontWeight="SemiBold"
+                                Text="可截图的实时液体玻璃" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="透明 HWND、Windows Composition 背景采样与可配置高斯模糊。"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <lg:LiquidGlassSurface
+                            x:Name="HeroSurface"
+                            Padding="28"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="0"
+                            CornerRadius="32"
+                            IsInteractive="True"
+                            Preset="Card">
+                            <Grid ColumnSpacing="22">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="8">
+                                    <TextBlock
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Text="LIVE COMPOSITION" />
+                                    <TextBlock
+                                        FontFamily="Segoe UI Variable Display"
+                                        FontSize="30"
+                                        FontWeight="SemiBold"
+                                        Text="桌面仍在玻璃后方实时更新" />
+                                    <TextBlock
+                                        MaxWidth="540"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Text="把窗口拖到图片、视频或其他应用上，观察底层模糊、边缘高光和交互光泽。"
+                                        TextWrapping="Wrap" />
+                                    <StackPanel
+                                        Margin="0,10,0,0"
+                                        Orientation="Horizontal"
+                                        Spacing="10">
+                                        <Button
+                                            x:Name="HeroCardButton"
+                                            Style="{StaticResource GlassButtonStyle}"
+                                            Content="Card" />
+                                        <Button
+                                            x:Name="HeroPillButton"
+                                            Style="{StaticResource GlassButtonStyle}"
+                                            Content="Pill" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Border
+                                    x:Name="PreviewOrbSurface"
+                                    Grid.Column="1"
+                                    Width="112"
+                                    Height="112"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0"
+                                    CornerRadius="56"
+                                    lg:LiquidGlass.CornerRadius="56"
+                                    lg:LiquidGlass.IsEnabled="True"
+                                    lg:LiquidGlass.IsInteractive="True"
+                                    lg:LiquidGlass.Preset="Pill">
+                                    <FontIcon
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="42"
+                                        Glyph="&#xE790;" />
+                                </Border>
+                            </Grid>
+                        </lg:LiquidGlassSurface>
+
+                        <Grid ColumnSpacing="18">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <lg:LiquidGlassSurface
+                                x:Name="PreviewCardSurface"
+                                Padding="22"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="0"
+                                CornerRadius="28"
+                                IsInteractive="True"
+                                Preset="Card">
+                                <StackPanel Spacing="8">
+                                    <FontIcon
+                                        HorizontalAlignment="Left"
+                                        FontSize="30"
+                                        Glyph="&#xE950;" />
+                                    <TextBlock
+                                        FontSize="19"
+                                        FontWeight="SemiBold"
+                                        Text="圆角卡片" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Text="局部模糊、薄染色、柔和阴影"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </lg:LiquidGlassSurface>
+                            <lg:LiquidGlassSurface
+                                x:Name="PreviewDenseSurface"
+                                Grid.Column="1"
+                                Padding="22"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="0"
+                                CornerRadius="28"
+                                IsInteractive="True"
+                                Preset="Dense">
+                                <StackPanel Spacing="8">
+                                    <FontIcon
+                                        HorizontalAlignment="Left"
+                                        FontSize="30"
+                                        Glyph="&#xE9D9;" />
+                                    <TextBlock
+                                        FontSize="19"
+                                        FontWeight="SemiBold"
+                                        Text="密集面板" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Text="更高模糊与更稳定的内容可读性"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </lg:LiquidGlassSurface>
+                        </Grid>
+
+                        <Border
+                            x:Name="PreviewNavigationSurface"
+                            HorizontalAlignment="Center"
+                            Padding="12"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="0"
+                            CornerRadius="34"
+                            lg:LiquidGlass.CornerRadius="34"
+                            lg:LiquidGlass.IsEnabled="True"
+                            lg:LiquidGlass.IsInteractive="True"
+                            lg:LiquidGlass.Preset="Pill">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    x:Name="OverviewButton"
+                                    Width="112"
+                                    Style="{StaticResource GlassButtonStyle}"
+                                    Content="概览" />
+                                <Button
+                                    x:Name="ComponentsButton"
+                                    Width="112"
+                                    Style="{StaticResource GlassButtonStyle}"
+                                    Content="组件" />
+                                <Button
+                                    x:Name="ParametersButton"
+                                    Width="112"
+                                    Style="{StaticResource GlassButtonStyle}"
+                                    Content="参数" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <lg:LiquidGlassSurface
+                    Grid.Column="1"
+                    Padding="22"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    BorderThickness="0"
+                    CornerRadius="28"
+                    Preset="Dense">
+                    <ScrollViewer
+                        HorizontalScrollBarVisibility="Disabled"
+                        VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="4">
+                                <TextBlock
+                                    FontSize="22"
+                                    FontWeight="SemiBold"
+                                    Text="实时参数" />
+                                <TextBlock
+                                    x:Name="StatusText"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="等待渲染器附加…"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    x:Name="AppliedValuesText"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="等待参数初始化…"
+                                    TextWrapping="Wrap" />
+                                <StackPanel
+                                    Margin="0,6,0,0"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                                    <Button
+                                        Click="OnBackdropPresetClick"
+                                        Content="清晰"
+                                        Tag="Clear" />
+                                    <Button
+                                        Click="OnBackdropPresetClick"
+                                        Content="平衡"
+                                        Tag="Balanced" />
+                                    <Button
+                                        Click="OnBackdropPresetClick"
+                                        Content="沉浸"
+                                        Tag="Immersive" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <Grid>
+                                    <TextBlock Text="表面染色" />
+                                    <TextBlock
+                                        x:Name="TintValueText"
+                                        HorizontalAlignment="Right"
+                                        Text="3%" />
+                                </Grid>
+                                <Slider
+                                    x:Name="TintSlider"
+                                    AutomationProperties.Name="表面染色"
+                                    Maximum="0.5"
+                                    Minimum="0"
+                                    StepFrequency="0.01"
+                                    Value="0.03"
+                                    ValueChanged="OnTintSliderValueChanged" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <Grid>
+                                    <TextBlock Text="局部模糊" />
+                                    <TextBlock
+                                        x:Name="SurfaceBlurValueText"
+                                        HorizontalAlignment="Right"
+                                        Text="8 DIP" />
+                                </Grid>
+                                <Slider
+                                    x:Name="SurfaceBlurSlider"
+                                    AutomationProperties.Name="局部模糊"
+                                    Maximum="32"
+                                    Minimum="0"
+                                    StepFrequency="1"
+                                    Value="8"
+                                    ValueChanged="OnSurfaceSliderValueChanged" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <Grid>
+                                    <TextBlock Text="边缘厚度" />
+                                    <TextBlock
+                                        x:Name="RefractionHeightValueText"
+                                        HorizontalAlignment="Right"
+                                        Text="12 DIP" />
+                                </Grid>
+                                <Slider
+                                    x:Name="RefractionHeightSlider"
+                                    AutomationProperties.Name="边缘厚度"
+                                    Maximum="48"
+                                    Minimum="0"
+                                    StepFrequency="1"
+                                    Value="12"
+                                    ValueChanged="OnSurfaceSliderValueChanged" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <Grid>
+                                    <TextBlock Text="像素折射（当前后端不提供）" />
+                                    <TextBlock
+                                        x:Name="RefractionAmountValueText"
+                                        HorizontalAlignment="Right"
+                                        Text="—" />
+                                </Grid>
+                                <Slider
+                                    x:Name="RefractionAmountSlider"
+                                    AutomationProperties.Name="当前后端不提供像素折射"
+                                    IsEnabled="False"
+                                    Maximum="64"
+                                    Minimum="0"
+                                    StepFrequency="1"
+                                    Value="0"
+                                    ValueChanged="OnSurfaceSliderValueChanged" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <Grid>
+                                    <TextBlock Text="RGB 色散（当前后端不提供）" />
+                                    <TextBlock
+                                        x:Name="ChromaValueText"
+                                        HorizontalAlignment="Right"
+                                        Text="—" />
+                                </Grid>
+                                <Slider
+                                    x:Name="ChromaSlider"
+                                    AutomationProperties.Name="当前后端不提供 RGB 色散"
+                                    IsEnabled="False"
+                                    Maximum="4"
+                                    Minimum="0"
+                                    StepFrequency="0.1"
+                                    Value="0"
+                                    ValueChanged="OnSurfaceSliderValueChanged" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <Grid>
+                                    <TextBlock Text="边缘高光" />
+                                    <TextBlock
+                                        x:Name="HighlightValueText"
+                                        HorizontalAlignment="Right"
+                                        Text="76%" />
+                                </Grid>
+                                <Slider
+                                    x:Name="HighlightSlider"
+                                    AutomationProperties.Name="边缘高光"
+                                    Maximum="1"
+                                    Minimum="0"
+                                    StepFrequency="0.01"
+                                    Value="0.76"
+                                    ValueChanged="OnSurfaceSliderValueChanged" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <Grid>
+                                    <TextBlock Text="悬浮阴影" />
+                                    <TextBlock
+                                        x:Name="ShadowValueText"
+                                        HorizontalAlignment="Right"
+                                        Text="20%" />
+                                </Grid>
+                                <Slider
+                                    x:Name="ShadowSlider"
+                                    AutomationProperties.Name="悬浮阴影"
+                                    Maximum="1"
+                                    Minimum="0"
+                                    StepFrequency="0.01"
+                                    Value="0.2"
+                                    ValueChanged="OnSurfaceSliderValueChanged" />
+                            </StackPanel>
+
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="质量" />
+                                    <ComboBox
+                                        x:Name="QualitySelector"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedIndex="0"
+                                        SelectionChanged="OnQualitySelectionChanged">
+                                        <ComboBoxItem Content="自动" Tag="Auto" />
+                                        <ComboBoxItem Content="高质量" Tag="High" />
+                                        <ComboBoxItem Content="节能" Tag="EnergySaver" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="6">
+                                    <TextBlock Text="刷新上限" />
+                                    <NumberBox
+                                        x:Name="FrameRateBox"
+                                        AutomationProperties.Name="刷新上限"
+                                        Maximum="120"
+                                        Minimum="15"
+                                        SmallChange="15"
+                                        SpinButtonPlacementMode="Inline"
+                                        Value="60"
+                                        ValueChanged="OnFrameRateChanged" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </lg:LiquidGlassSurface>
+            </Grid>
+        </Grid>
+    </lg:LiquidGlassHost>
+</Window>

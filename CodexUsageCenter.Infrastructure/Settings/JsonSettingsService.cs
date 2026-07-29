@@ -223,7 +223,8 @@ public sealed class JsonSettingsService : ISettingsService, IDisposable
             1m,
             AppThemeMode.System,
             0.42d,
-            true);
+            true,
+            LiquidGlassPreferences.Default);
     }
 
     private static AppSettings Normalize(AppSettings settings)
@@ -251,11 +252,26 @@ public sealed class JsonSettingsService : ISettingsService, IDisposable
                 "Glass opacity must be between zero and one.");
         }
 
+        LiquidGlassPreferences liquidGlass =
+            settings.GetEffectiveLiquidGlass();
+        LiquidGlassQualityMode quality =
+            Enum.IsDefined(liquidGlass.Quality)
+                ? liquidGlass.Quality
+                : LiquidGlassQualityMode.Auto;
+
         return settings with
         {
             CodexDataPath = codexDataPath,
             DisplayCurrency = displayCurrency,
             ManualUsdRate = displayCurrency == "USD" ? 1m : settings.ManualUsdRate,
+            LiquidGlass = liquidGlass with
+            {
+                Quality = quality,
+                MaximumFrameRate = Math.Clamp(
+                    liquidGlass.MaximumFrameRate,
+                    15,
+                    120),
+            },
         };
     }
 }

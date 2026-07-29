@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.cer binary
+*.pfx binary
+*.nupkg binary
+*.snupkg binary
+*.zip binary
+*.msix binary
+*.msixbundle binary

@@ -4,4 +4,7 @@
   <Project Path="CodexUsageCenter.Infrastructure/CodexUsageCenter.Infrastructure.csproj" />
   <Project Path="CodexUsageCenter.Tests/CodexUsageCenter.Tests.csproj" />
   <Project Path="CodexUsageCenter/CodexUsageCenter.csproj" />
+  <Project Path="components/LiquidGlass.WinUI3/samples/LiquidGlass.WinUI3.Gallery/LiquidGlass.WinUI3.Gallery.csproj" />
+  <Project Path="components/LiquidGlass.WinUI3/src/LiquidGlass.WinUI3/LiquidGlass.WinUI3.csproj" />
+  <Project Path="components/LiquidGlass.WinUI3/tests/LiquidGlass.WinUI3.Tests/LiquidGlass.WinUI3.Tests.csproj" />
 </Solution>
