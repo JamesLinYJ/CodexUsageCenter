@@ -1,0 +1,19 @@
+<Project>
+  <Target Name="CheckCodexUsageCoreDependencies" BeforeTargets="PrepareForBuild"
+          Condition="'$(MSBuildProjectName)' == 'CodexUsageCenter.Domain'
+                  Or '$(MSBuildProjectName)' == 'CodexUsageCenter.Application'
+                  Or '$(MSBuildProjectName)' == 'CodexUsageCenter.Infrastructure'">
+    <Error Code="CUC1001" Condition="'$(UseWinUI)' == 'true'"
+           Text="$(MSBuildProjectName) must not enable WinUI." />
+    <Error Code="CUC1002"
+           Condition="'%(ProjectReference.Filename)' == 'CodexUsageCenter'
+                   Or '%(ProjectReference.Filename)' == 'LiquidGlass.WinUI3'"
+           Text="$(MSBuildProjectName) must not reference UI project %(ProjectReference.Filename)." />
+    <Error Code="CUC1003"
+           Condition="'%(PackageReference.Identity)' == 'Microsoft.WindowsAppSDK'
+                   Or '%(PackageReference.Identity)' == 'Microsoft.Graphics.Win2D'
+                   Or '%(PackageReference.Identity)' == 'LiquidGlass.WinUI3'
+                   Or '%(PackageReference.Identity)' == 'Vortice.WinUI'"
+           Text="$(MSBuildProjectName) must not reference UI package %(PackageReference.Identity)." />
+  </Target>
+</Project>
