@@ -1,21 +1,52 @@
-# Codex 用量中心
+<p align="center">
+  <img src="CodexUsageCenter/Assets/Square150x150Logo.scale-200.png" width="112" height="112" alt="">
+</p>
 
-**简体中文** · [English](README.md)
+<h1 align="center">Codex 用量中心</h1>
 
-CodexUsageCenter 是一款面向 Windows 11 的本机 Codex 用量统计应用。它会增量
-索引 Codex JSONL 会话日志，展示 Token、缓存与模型趋势，并根据用户维护的价格表
-估算费用。程序不调用 OpenAI 账单接口，也不会把估算结果描述成官方账单。
+<p align="center">
+  在 Windows 11 上查看本机 Codex 的 Token 用量、缓存命中率和预估费用。<br>
+  <a href="README.md">English</a> ·
+  <a href="https://github.com/JamesLinYJ/CodexUsageCenter/releases/tag/v1.1.0">发布说明</a> ·
+  <a href="#统计口径">统计口径</a> ·
+  <a href="#构建">源码构建</a> ·
+  <a href="components/LiquidGlass.WinUI3/README.zh-CN.md">LiquidGlass.WinUI3</a>
+</p>
 
-> 费用由本地日志和当前价格重建。日志缺失、历史价格变化、套餐、credits、折扣、
-> 税费及账单侧舍入都可能造成差异。
+应用从本机 Codex 的 JSONL 日志统计用量，无需 OpenAI API 密钥。
+**估算费用不是官方账单。** 应用按当前价格表重算历史费用，日志缺失、价格变化、套餐、赠送额度、折扣、税费和舍入方式都会影响结果。
 
-## 项目解决什么问题
+## 安装
+
+**系统要求：Windows 11 22H2（内部版本 22621）或更高版本。** 首次使用建议选择与处理器匹配的便携版。
+完整解压后运行 `CodexUsageCenter.exe`，保留同目录下的其他文件。便携版无需安装证书。
+
+| 下载 · v1.1.0 | 适用场景 | 大小 |
+| --- | --- | ---: |
+| [x64 便携版 ZIP](https://github.com/JamesLinYJ/CodexUsageCenter/releases/download/v1.1.0/CodexUsageCenter-1.1.0-win-x64-portable.zip) | Intel 或 AMD 的 x64 电脑 | 91.6 MiB |
+| [ARM64 便携版 ZIP](https://github.com/JamesLinYJ/CodexUsageCenter/releases/download/v1.1.0/CodexUsageCenter-1.1.0-win-arm64-portable.zip) | 搭载 Arm 处理器的 Windows 电脑 | 88.8 MiB |
+| [MSIX 安装包](https://github.com/JamesLinYJ/CodexUsageCenter/releases/download/v1.1.0/CodexUsageCenter-1.1.0-x64-arm64.msixbundle) | 需要安装版，兼容上述两种架构 | 183.9 MiB |
+
+打开前用 [SHA256SUMS.txt](https://github.com/JamesLinYJ/CodexUsageCenter/releases/download/v1.1.0/SHA256SUMS.txt) 核对文件。
+MSIX 使用项目自签名证书，信任证书与安装步骤见 [INSTALL.md](INSTALL.md)。其他版本见[发布页](https://github.com/JamesLinYJ/CodexUsageCenter/releases/latest)。
+
+## 第一次打开
+
+应用会在启动时扫描本地日志。如果看到以下情况，先打开**设置**：
+
+| 你看到的情况 | 先检查这里 |
+| --- | --- |
+| 面板没有数据 | 将**日志根目录**设为包含 `sessions` 和 `archived_sessions` 的上级目录，通常是 `%USERPROFILE%\.codex`，再点**重新扫描**。 |
+| 有 Token 数，费用却是横线 | 查看**模型定价**。未设置价格不代表免费。价格单位为美元／百万 Token。 |
+| 新会话没有出现 | 检查**自动同步新增日志**和**上次成功同步**。 |
+
+## 工作原理
 
 - **本地优先**：用量数据库不复制提示词、回复正文或工具输入正文。
 - **增量索引**：为每个文件保存字节游标，避免反复解析庞大的 Codex 历史。
 - **精确 Token 计数**：所有 Token 值采用受检的 `ulong` 运算，并用固定八字节
   大端序 SQLite BLOB 覆盖完整 `UInt64` 范围。
-- **可编辑费用模型**：每个模型分别保存新鲜输入、缓存读取、缓存写入和输出单价；
+- **可编辑费用模型**：每个模型分别保存非缓存输入、缓存读取、缓存写入和输出单价；
   未知价格保持未知，不按零费用处理。
 - **默认美元**：非 USD 显示支持手动汇率和带缓存的 ECB 每日参考汇率。
 - **可复用 Windows 玻璃组件**：仓库内含可独立构建的
@@ -24,14 +55,12 @@ CodexUsageCenter 是一款面向 Windows 11 的本机 Codex 用量统计应用�
 
 ## 应用界面
 
-程序提供四个完整页面：
+四个页面分别回答这些问题：
 
-1. **总览**：用量事件 KPI、Token 总量、费用估算、趋势、模型分布、最近调用和
-   最近记录。
-2. **请求统计**：日期、模型和会话筛选，支持详情与分页。
-3. **Tokens**：输入、缓存、输出和推理 Token 趋势及模型对比。
-4. **设置**：日志目录、同步状态、价格、汇率、主题、玻璃质量、刷新率策略和
-   数据管理。
+1. **概览**：用了多少？查看用量事件、Token 总量、费用估算、趋势、模型分布和最近记录。
+2. **调用统计**：用量来自哪里？按日期、模型和会话筛选，分页查看详情。
+3. **Tokens**：哪些模型读了更多缓存？对比输入、缓存、输出与推理 Token 的走势。
+4. **设置**：如何调整统计和外观？管理日志目录、同步状态、价格、汇率、主题、玻璃质量、刷新率和本地数据。
 
 顶层窗口保留 Windows 原生最小化、最大化和关闭按钮、Snap Layout、键盘操作、
 DPI 缩放、浅色/深色/跟随系统主题以及高对比度资源。
@@ -67,14 +96,16 @@ flowchart LR
 
 ## 统计口径
 
-推理 Token 是输出 Token 的子集，不会重复加入总量。
+**举个例子：** 一条记录有 12,000 个输入 Token，其中 9,000 个来自缓存读取，500 个来自缓存写入。
+另有 2,000 个输出 Token，其中 600 个用于推理。这条记录的**非缓存输入是 2,500，缓存命中率是 75%，总量是 14,000**。
+600 个推理 Token 已包含在输出中，不再加一次。
 
 | 指标 | 定义 |
 | --- | --- |
-| 新鲜输入 | `max(输入总量 - 缓存读取 - 缓存写入, 0)` |
-| 真实消耗 | `输入总量 + 输出` |
+| 非缓存输入 | `max(输入总量 - 缓存读取 - 缓存写入, 0)` |
+| Token 总量 | `输入总量 + 输出` |
 | 缓存命中率 | `缓存读取 / 输入总量`；输入为零时无数据 |
-| 费用估算 | `(新鲜输入 × 输入价 + 缓存读取 × 缓存读取价 + 缓存写入 × 缓存写入价 + 输出 × 输出价) / 1,000,000` |
+| 费用估算 | `(非缓存输入 × 输入价 + 缓存读取 × 缓存读取价 + 缓存写入 × 缓存写入价 + 输出 × 输出价) / 1,000,000` |
 | 缓存节省估算 | `max(全部输入按普通输入价计费 - 实际输入侧估算, 0)` |
 
 所有 Token 字段使用 `System.UInt64`。运算置于 `checked` 上下文中，溢出会回滚
@@ -87,8 +118,8 @@ Token 使用固定长度八字节大端序 BLOB，并带长度约束。金额、
 ## 定价与汇率
 
 - 默认显示货币为 USD。
-- 每次启动只请求一次 [models.dev 目录](https://models.dev/api.json)，并且只为
-  本地索引中已经检测到的模型保存匹配价格。
+- 每次启动最多请求一次 [models.dev 目录](https://models.dev/api.json)。如果没有可识别的模型名，
+  则跳过请求。只缓存本地索引中已检测到的模型价格。
 - 手动修改的模型价格优先于自动同步数据。
 - models.dev 缺少缓存读取或缓存写入价格时，对应字段回退为普通输入价，不把
   缓存 Token 当作免费。
@@ -121,7 +152,7 @@ DWM HostBackdrop
 后端执行逐像素 HLSL 位移或独立 RGB 通道折射。组件中保留的 HLSL 和 Direct3D 11
 代码不会由 `LiquidGlassHost` 自动选择。
 
-在本次验证的 Windows 环境中，普通桌面截图能够保留完整实时窗口，无需截图模式。
+在 v1.1.0 发布前验证的 Windows 环境中，普通桌面截图能够保留完整实时窗口，无需截图模式。
 这是实测结果，不代表所有 Windows、驱动、远程会话或捕获程序都具有完全相同的
 DWM 合成行为。高对比度模式会保留系统颜色；远程桌面环境会报告实时材质不可用，
 而不是静默更换渲染契约。
@@ -138,7 +169,7 @@ DWM 合成行为。高对比度模式会保留系统颜色；远程桌面环境�
   文件游标、指纹、同步状态和精简错误摘要。
 - 来源路径和诊断可能暴露 Windows 账户名或目录结构，因此应用数据目录也应视为
   私人数据。
-- 运行时联网仅限每次启动一次 models.dev 目录请求，以及可选的 ECB 汇率请求；
+- 运行时联网仅限每次启动最多一次 models.dev 目录请求，以及可选的 ECB 汇率请求；
   两类请求都不携带日志、Token、会话标识、本机路径或已检测模型名。
 - 不需要 OpenAI API Key。
 
@@ -164,20 +195,6 @@ diagnostics.log
 应用使用 .NET 10 和 Windows App SDK 2.3.1；独立玻璃组件面向 .NET 8，因此可由
 .NET 8–10 的 WinUI 3 应用引用。
 
-## 安装
-
-从 [最新 GitHub Release](https://github.com/JamesLinYJ/CodexUsageCenter/releases/latest)
-下载：
-
-- `CodexUsageCenter-1.1.0-win-x64-portable.zip`：解压后直接运行
-  `CodexUsageCenter.exe`，无需安装证书。
-- `CodexUsageCenter-1.1.0-win-arm64-portable.zip`：ARM64 便携构建。
-- `CodexUsageCenter-1.1.0-x64-arm64.msixbundle`：同时包含两种架构的签名包；
-  安装前需要信任随附公钥证书。
-
-证书与安装步骤见 [INSTALL.md](INSTALL.md)。请使用 `SHA256SUMS.txt` 校验下载
-文件。
-
 ## 构建
 
 可以用 Visual Studio 打开 `CodexUsageCenter.slnx`，选择 `x64` 或 `ARM64` 后启动
@@ -200,6 +217,8 @@ dotnet run --project .\CodexUsageCenter\CodexUsageCenter.csproj `
   -p:RuntimeIdentifier=win-x64
 ```
 
+以上命令面向 x64。构建 ARM64 版本时，将所有 `Platform=x64` 替换为 `Platform=ARM64`、`win-x64` 替换为 `win-arm64`。
+
 首次还原需要访问 NuGet。`dotnet run` 可能需要启用 Windows Developer Mode 才能
 注册调试包身份。
 
@@ -216,13 +235,12 @@ dotnet test `
   -p:RuntimeIdentifier=win-x64
 ```
 
-v1.1.0 源码已经完成：
+[v1.1.0 发布记录](https://github.com/JamesLinYJ/CodexUsageCenter/releases/tag/v1.1.0)列出了该版本的验证结果：
 
 - 应用、领域和基础设施测试 93/93 通过；
 - 组件与着色器契约测试 55/55 通过；
-- x64 Debug 与 ARM64 Release 构建均为零警告、零错误；
-- x64 真实窗口保持响应，Composition 渲染器状态为 Active，并通过普通桌面截图
-  验证。
+- x64 和 ARM64 的 Release 构建均为零警告、零错误；
+- x64 便携版应用和 Gallery 均已启动并保持响应。
 
 ARM64 已在 x64 Windows 上完成构建和包结构检查，但尚未在真实 ARM64 Windows
 设备上启动。自动测试使用合成 JSONL，不证明所有未来 Codex 日志格式都兼容，也不
